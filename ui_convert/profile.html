@@ -1,0 +1,282 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper text-ink">
+
+    <!-- Header -->
+    <header id="header" class="bg-paper border-b border-mist-border px-4 py-3">
+        <div class="flex items-center">
+            <button class="p-2 -ml-2 mr-2">
+                <i class="fa-solid fa-chevron-left text-ink text-lg"></i>
+            </button>
+            <h1 class="text-xl font-semibold text-ink">Profile</h1>
+        </div>
+    </header>
+
+    <!-- Profile Header -->
+    <section id="profile-header" class="bg-paper px-4 py-6">
+        <div class="flex items-center space-x-4">
+            <div class="w-16 h-16 rounded-full overflow-hidden">
+                <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg" alt="Profile" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1">
+                <h2 class="text-xl font-semibold text-ink">Sarah Chen</h2>
+                <p class="text-secondary-text text-sm">sarah.chen@email.com</p>
+            </div>
+        </div>
+        <button class="w-full mt-4 bg-accent text-paper py-3 px-4 rounded-xl font-medium">
+            Edit Profile
+        </button>
+    </section>
+
+    <!-- Preferences Section -->
+    <section id="preferences-section" class="bg-paper px-4 py-6">
+        <h3 class="text-lg font-semibold text-ink mb-4">Preferences</h3>
+        
+        <!-- Default View -->
+        <div id="default-view-setting" class="flex items-center justify-between py-3 border-b border-mist-border">
+            <div>
+                <p class="text-ink font-medium">Default View</p>
+                <p class="text-secondary-text text-sm">What you see first</p>
+            </div>
+            <div class="flex bg-mist rounded-lg p-1">
+                <button class="px-3 py-1 bg-paper text-ink rounded-md text-sm font-medium shadow-sm">Home</button>
+                <button class="px-3 py-1 text-secondary-text text-sm">Daily Brief</button>
+            </div>
+        </div>
+
+        <!-- Start Week On -->
+        <div id="week-start-setting" class="flex items-center justify-between py-3 border-b border-mist-border">
+            <div>
+                <p class="text-ink font-medium">Start Week On</p>
+                <p class="text-secondary-text text-sm">First day of the week</p>
+            </div>
+            <div class="flex bg-mist rounded-lg p-1">
+                <button class="px-3 py-1 bg-paper text-ink rounded-md text-sm font-medium shadow-sm">Monday</button>
+                <button class="px-3 py-1 text-secondary-text text-sm">Sunday</button>
+            </div>
+        </div>
+
+        <!-- Time Format -->
+        <div id="time-format-setting" class="flex items-center justify-between py-3 border-b border-mist-border">
+            <div>
+                <p class="text-ink font-medium">Time Format</p>
+                <p class="text-secondary-text text-sm">12 or 24 hour display</p>
+            </div>
+            <button class="text-accent text-sm font-medium">
+                12-hour <i class="fa-solid fa-chevron-right ml-1"></i>
+            </button>
+        </div>
+
+        <!-- Region -->
+        <div id="region-setting" class="flex items-center justify-between py-3 border-b border-mist-border">
+            <div>
+                <p class="text-ink font-medium">Region</p>
+                <p class="text-secondary-text text-sm">Date and number format</p>
+            </div>
+            <button class="text-accent text-sm font-medium">
+                United States <i class="fa-solid fa-chevron-right ml-1"></i>
+            </button>
+        </div>
+
+        <!-- Haptics -->
+        <div id="haptics-setting" class="flex items-center justify-between py-3 border-b border-mist-border">
+            <div>
+                <p class="text-ink font-medium">Haptics</p>
+                <p class="text-secondary-text text-sm">Vibration feedback</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="sr-only peer" checked="">
+                <div class="w-11 h-6 bg-mist peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+        </div>
+
+        <!-- Sounds -->
+        <div id="sounds-setting" class="flex items-center justify-between py-3">
+            <div>
+                <p class="text-ink font-medium">Sounds</p>
+                <p class="text-secondary-text text-sm">Audio notifications</p>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="sr-only peer" checked="">
+                <div class="w-11 h-6 bg-mist peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+            </label>
+        </div>
+    </section>
+
+    <!-- Actions Section -->
+    <section id="actions-section" class="bg-paper px-4 py-6">
+        <h3 class="text-lg font-semibold text-ink mb-4">Actions</h3>
+        
+        <!-- Sign Out -->
+        <button id="sign-out-btn" class="w-full flex items-center justify-between py-3 border-b border-mist-border">
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-mist rounded-lg flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-arrow-right-from-bracket text-secondary-text text-sm"></i>
+                </div>
+                <p class="text-ink font-medium">Sign Out</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-secondary-text"></i>
+        </button>
+
+        <!-- Delete Account -->
+        <button id="delete-account-btn" class="w-full flex items-center justify-between py-3">
+            <div class="flex items-center">
+                <div class="w-8 h-8 bg-red-50 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-trash text-destructive text-sm"></i>
+                </div>
+                <p class="text-destructive font-medium">Delete Account</p>
+            </div>
+            <i class="fa-solid fa-chevron-right text-secondary-text"></i>
+        </button>
+    </section>
+
+    <!-- Bottom spacing for floating orb -->
+    <div class="h-20"></div>
+
+    <!-- Floating Dot Orb -->
+    <div id="dot-orb" class="fixed bottom-20 right-4 w-11 h-11 bg-accent rounded-full flex items-center justify-center shadow-lg">
+        <div class="w-2 h-2 bg-paper rounded-full"></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="bottom-tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-border px-4 py-2">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-house text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Home</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-regular fa-calendar text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Calendar</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-regular fa-note-sticky text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Notes</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-list-check text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Lists</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-user text-accent text-lg mb-1"></i>
+                <span class="text-xs text-accent">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Delete Account Confirmation Modal (Hidden) -->
+    <div id="delete-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center px-4">
+        <div class="bg-paper rounded-xl p-6 w-full max-w-sm">
+            <div class="text-center">
+                <div class="w-12 h-12 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-triangle-exclamation text-destructive text-lg"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-ink mb-2">Delete Account</h3>
+                <p class="text-secondary-text text-sm mb-6">This action cannot be undone. All your data will be permanently deleted.</p>
+                <div class="space-y-2">
+                    <button class="w-full bg-destructive text-paper py-3 px-4 rounded-xl font-medium">
+                        Delete Account
+                    </button>
+                    <button class="w-full border border-mist-border text-ink py-3 px-4 rounded-xl font-medium" onclick="document.getElementById('delete-modal').classList.add('hidden')">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show delete confirmation modal
+        document.getElementById('delete-account-btn').addEventListener('click', function() {
+            document.getElementById('delete-modal').classList.remove('hidden');
+            document.getElementById('delete-modal').classList.add('flex');
+        });
+
+        // Toggle switches functionality
+        document.querySelectorAll('input[type="checkbox"]').forEach(function(toggle) {
+            toggle.addEventListener('change', function() {
+                // Toggle functionality handled by CSS classes
+            });
+        });
+
+        // Default view toggle
+        document.querySelector('#default-view-setting .flex').addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON') {
+                const buttons = this.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.classList.remove('bg-paper', 'text-ink', 'shadow-sm');
+                    btn.classList.add('text-secondary-text');
+                });
+                e.target.classList.add('bg-paper', 'text-ink', 'shadow-sm');
+                e.target.classList.remove('text-secondary-text');
+            }
+        });
+
+        // Week start toggle
+        document.querySelector('#week-start-setting .flex').addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON') {
+                const buttons = this.querySelectorAll('button');
+                buttons.forEach(btn => {
+                    btn.classList.remove('bg-paper', 'text-ink', 'shadow-sm');
+                    btn.classList.add('text-secondary-text');
+                });
+                e.target.classList.add('bg-paper', 'text-ink', 'shadow-sm');
+                e.target.classList.remove('text-secondary-text');
+            }
+        });
+    </script>
+
+
+</body></html>

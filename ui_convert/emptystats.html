@@ -1,0 +1,317 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      },
+      "boxShadow": {
+        "card": "0 4px 16px rgba(0, 0, 0, 0.08)"
+      }
+    }
+  }
+};</script>
+    <script>window.FontAwesomeConfig = {autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper text-ink font-sans">
+
+<!-- Header -->
+<header id="header" class="sticky top-0 bg-paper/95 backdrop-blur-sm border-b border-mist-border z-50">
+    <div class="px-4 py-3 flex items-center justify-between">
+        <button class="w-8 h-8 flex items-center justify-center">
+            <i class="fa-solid fa-chevron-left text-accent text-lg"></i>
+        </button>
+        <h1 class="text-xl font-semibold text-ink">Empty States</h1>
+        <div class="w-8"></div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main id="main" class="pb-32">
+    
+    <!-- Empty State Examples -->
+    <section id="empty-states" class="p-4 space-y-8">
+        
+        <!-- Calendar Empty State -->
+        <div id="calendar-empty" class="bg-paper rounded-xl p-6 border border-mist-border shadow-card">
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-mist rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-calendar text-2xl text-secondary"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-lg font-semibold text-ink">Nothing scheduled</h3>
+                    <p class="text-sm text-secondary leading-relaxed">Try "Block focus time tomorrow 10–12" or tap below to get started.</p>
+                </div>
+                <button class="bg-accent text-white px-6 py-3 rounded-full text-sm font-medium">
+                    Add Event
+                </button>
+            </div>
+        </div>
+
+        <!-- Notes Empty State -->
+        <div id="notes-empty" class="bg-paper rounded-xl p-6 border border-mist-border shadow-card">
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-mist rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-note-sticky text-2xl text-secondary"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-lg font-semibold text-ink">No notes yet</h3>
+                    <p class="text-sm text-secondary leading-relaxed">Say "Note: app idea…" or start writing your first thought.</p>
+                </div>
+                <button class="bg-accent text-white px-6 py-3 rounded-full text-sm font-medium">
+                    New Note
+                </button>
+            </div>
+        </div>
+
+        <!-- Lists Empty State -->
+        <div id="lists-empty" class="bg-paper rounded-xl p-6 border border-mist-border shadow-card">
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-mist rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-list-ul text-2xl text-secondary"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-lg font-semibold text-ink">Start a shopping list</h3>
+                    <p class="text-sm text-secondary leading-relaxed">Tell Dot what you need or create your first list manually.</p>
+                </div>
+                <button class="bg-accent text-white px-6 py-3 rounded-full text-sm font-medium">
+                    Create List
+                </button>
+            </div>
+        </div>
+
+        <!-- Tasks Empty State -->
+        <div id="tasks-empty" class="bg-paper rounded-xl p-6 border border-mist-border shadow-card">
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-mist rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-square-check text-2xl text-secondary"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-lg font-semibold text-ink">All caught up</h3>
+                    <p class="text-sm text-secondary leading-relaxed">No tasks for now. Say "Remind me to…" when something comes up.</p>
+                </div>
+                <button class="bg-accent text-white px-6 py-3 rounded-full text-sm font-medium">
+                    Add Task
+                </button>
+            </div>
+        </div>
+
+        <!-- Routines Empty State -->
+        <div id="routines-empty" class="bg-paper rounded-xl p-6 border border-mist-border shadow-card">
+            <div class="text-center space-y-4">
+                <div class="w-16 h-16 mx-auto bg-mist rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-clock text-2xl text-secondary"></i>
+                </div>
+                <div class="space-y-2">
+                    <h3 class="text-lg font-semibold text-ink">Build your first routine</h3>
+                    <p class="text-sm text-secondary leading-relaxed">Create "Sunday reset" or "Morning prep" to chain helpful steps together.</p>
+                </div>
+                <button class="bg-accent text-white px-6 py-3 rounded-full text-sm font-medium">
+                    New Routine
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Offline States -->
+    <section id="offline-states" class="p-4 space-y-6">
+        <h2 class="text-xl font-semibold text-ink px-2">Offline Components</h2>
+        
+        <!-- Offline Banner -->
+        <div id="offline-banner" class="bg-warning/10 border border-warning/20 rounded-xl p-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-warning/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-wifi-slash text-warning text-sm"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-warning">Offline</p>
+                    <p class="text-xs text-warning/80">Changes will sync when connected</p>
+                </div>
+                <button class="px-3 py-1.5 bg-warning text-white text-xs font-medium rounded-full">
+                    Retry
+                </button>
+            </div>
+        </div>
+
+        <!-- Local Cache Indicator -->
+        <div id="cache-indicator" class="bg-mist/50 rounded-xl p-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-6 h-6 bg-accent/20 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-database text-accent text-xs"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-ink">Working offline</p>
+                        <p class="text-xs text-secondary">3 items cached locally</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <div class="w-2 h-2 bg-success rounded-full animate-pulse"></div>
+                    <span class="text-xs text-success font-medium">Saved</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sync Pending Card -->
+        <div id="sync-pending" class="bg-paper rounded-xl p-4 border border-mist-border shadow-card">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-cloud-arrow-up text-accent text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-ink">Sync pending</p>
+                        <p class="text-xs text-secondary">2 changes waiting to upload</p>
+                    </div>
+                </div>
+                <button class="px-3 py-1.5 bg-accent text-white text-xs font-medium rounded-full">
+                    Sync Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Connection Failed -->
+        <div id="connection-failed" class="bg-destructive/5 border border-destructive/20 rounded-xl p-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 bg-destructive/20 rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fa-solid fa-triangle-exclamation text-destructive text-sm"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-destructive">Connection failed</p>
+                    <p class="text-xs text-destructive/80">Couldn't sync your latest changes</p>
+                </div>
+                <button class="px-3 py-1.5 bg-destructive text-white text-xs font-medium rounded-full">
+                    Retry
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Component Variations -->
+    <section id="component-variations" class="p-4 space-y-6">
+        <h2 class="text-xl font-semibold text-ink px-2">Variations</h2>
+        
+        <!-- Compact Empty State -->
+        <div id="compact-empty" class="bg-paper rounded-xl p-4 border border-mist-border">
+            <div class="text-center space-y-3">
+                <i class="fa-regular fa-folder-open text-xl text-secondary"></i>
+                <div>
+                    <p class="text-sm font-medium text-ink">No files here</p>
+                    <p class="text-xs text-secondary">Tap + to add something</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inline Empty State -->
+        <div id="inline-empty" class="bg-mist/30 rounded-lg p-3">
+            <div class="flex items-center space-x-2">
+                <i class="fa-regular fa-face-smile text-secondary"></i>
+                <p class="text-sm text-secondary">No reactions yet. Be the first!</p>
+            </div>
+        </div>
+
+        <!-- Search Empty State -->
+        <div id="search-empty" class="bg-paper rounded-xl p-6 border border-mist-border">
+            <div class="text-center space-y-4">
+                <div class="w-12 h-12 mx-auto bg-mist rounded-full flex items-center justify-center">
+                    <i class="fa-regular fa-magnifying-glass text-lg text-secondary"></i>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-base font-semibold text-ink">No results for "meeting"</h3>
+                    <p class="text-sm text-secondary">Try a different keyword or create a new item</p>
+                </div>
+                <button class="text-accent text-sm font-medium">
+                    Create "meeting" note
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Floating Dot -->
+<div id="floating-dot" class="fixed bottom-20 right-4 z-50">
+    <button class="w-11 h-11 bg-accent text-white rounded-full shadow-lg flex items-center justify-center">
+        <i class="fa-solid fa-microphone text-sm"></i>
+    </button>
+</div>
+
+<!-- Bottom Navigation -->
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 bg-paper/95 backdrop-blur-sm border-t border-mist-border">
+    <div class="flex items-center justify-around py-2">
+        <span class="flex flex-col items-center py-2 px-3 space-y-1 cursor-pointer">
+            <i class="fa-solid fa-house text-lg text-secondary"></i>
+            <span class="text-xs text-secondary">Home</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 space-y-1 cursor-pointer">
+            <i class="fa-regular fa-calendar text-lg text-secondary"></i>
+            <span class="text-xs text-secondary">Calendar</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 space-y-1 cursor-pointer">
+            <i class="fa-regular fa-note-sticky text-lg text-secondary"></i>
+            <span class="text-xs text-secondary">Notes</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 space-y-1 cursor-pointer">
+            <i class="fa-regular fa-list-ul text-lg text-secondary"></i>
+            <span class="text-xs text-secondary">Lists</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 space-y-1 cursor-pointer">
+            <i class="fa-regular fa-user text-lg text-accent"></i>
+            <span class="text-xs text-accent">Profile</span>
+        </span>
+    </div>
+</nav>
+
+
+</body></html>

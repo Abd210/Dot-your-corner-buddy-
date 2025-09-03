@@ -1,0 +1,451 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-dark": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "inter": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+    <script>window.FontAwesomeConfig = {autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-mist font-sans">
+
+<!-- Header -->
+<header id="header" class="bg-paper border-b border-mist-dark sticky top-0 z-40">
+    <div class="flex items-center justify-between px-4 h-14">
+        <button class="p-2 -ml-2 tap-target">
+            <i class="fa-solid fa-chevron-left text-ink text-lg"></i>
+        </button>
+        <div class="flex-1 text-center">
+            <h1 class="text-lg font-semibold text-ink">Shopping — Tomorrow</h1>
+        </div>
+        <button class="p-2 -mr-2 tap-target">
+            <i class="fa-solid fa-share-nodes text-secondary-text text-lg"></i>
+        </button>
+    </div>
+    <div class="px-4 pb-3">
+        <div class="inline-flex items-center bg-mist rounded-full px-3 py-1.5">
+            <i class="fa-regular fa-clock text-secondary-text text-sm mr-2"></i>
+            <span class="text-sm font-medium text-secondary-text">Due Tomorrow 6:00 PM</span>
+        </div>
+    </div>
+</header>
+
+<!-- Toolbar -->
+<div id="toolbar" class="bg-paper border-b border-mist-dark px-4 py-3">
+    <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="inline-flex items-center bg-accent/10 text-accent rounded-full px-3 py-1.5">
+                <i class="fa-solid fa-bell text-sm mr-2"></i>
+                <span class="text-sm font-medium">6:00 PM</span>
+            </div>
+            <label class="flex items-center">
+                <input type="checkbox" class="sr-only peer">
+                <div class="relative w-10 h-6 bg-mist-dark peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+                <span class="ml-2 text-sm font-medium text-ink">Repeat weekly</span>
+            </label>
+        </div>
+        <button class="text-accent text-sm font-medium tap-target px-2 py-1">
+            Mark all bought
+        </button>
+    </div>
+</div>
+
+<!-- Sort Toggle -->
+<div id="sort-toggle" class="bg-paper px-4 py-3 border-b border-mist-dark">
+    <label class="flex items-center justify-between">
+        <span class="text-sm font-medium text-ink">Sort by store layout</span>
+        <input type="checkbox" class="sr-only peer">
+        <div class="relative w-10 h-6 bg-mist-dark peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
+    </label>
+</div>
+
+<!-- Shopping List Content -->
+<main id="shopping-content" class="pb-32">
+    
+    <!-- Dairy Section -->
+    <section id="dairy-section" class="bg-paper mb-2">
+        <div class="px-4 py-3 border-b border-mist-dark">
+            <h2 class="text-lg font-semibold text-ink">Dairy</h2>
+        </div>
+        
+        <!-- Milk Item -->
+        <div class="flex items-center px-4 py-3 border-b border-mist-dark">
+            <label class="flex items-center flex-1">
+                <input type="checkbox" class="w-5 h-5 text-accent bg-paper border-2 border-mist-dark rounded focus:ring-accent focus:ring-2">
+                <div class="ml-3 flex-1">
+                    <div class="text-base text-ink">Milk</div>
+                    <div class="text-sm text-secondary-text">2% organic</div>
+                </div>
+            </label>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center bg-mist rounded-lg">
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-minus text-secondary-text text-sm"></i>
+                    </button>
+                    <span class="px-3 text-sm font-medium text-ink">2</span>
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-plus text-secondary-text text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cheese Item -->
+        <div class="flex items-center px-4 py-3 border-b border-mist-dark">
+            <label class="flex items-center flex-1">
+                <input type="checkbox" class="w-5 h-5 text-accent bg-paper border-2 border-mist-dark rounded focus:ring-accent focus:ring-2" checked="">
+                <div class="ml-3 flex-1">
+                    <div class="text-base text-ink line-through opacity-60">Cheddar cheese</div>
+                </div>
+            </label>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center bg-mist rounded-lg opacity-60">
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-minus text-secondary-text text-sm"></i>
+                    </button>
+                    <span class="px-3 text-sm font-medium text-ink">1</span>
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-plus text-secondary-text text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Item Input -->
+        <div class="px-4 py-3">
+            <div class="relative">
+                <input type="text" placeholder="Add dairy item..." class="w-full bg-mist border-0 rounded-lg px-4 py-3 text-base placeholder-secondary-text focus:ring-2 focus:ring-accent focus:outline-none">
+                <div class="absolute right-3 top-3 text-secondary-text text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+            </div>
+            <div class="mt-2 text-xs text-secondary-text">
+                <i class="fa-solid fa-lightbulb mr-1"></i>
+                Auto-categorizing to Dairy
+            </div>
+        </div>
+    </section>
+    
+    <!-- Bakery Section -->
+    <section id="bakery-section" class="bg-paper mb-2">
+        <div class="px-4 py-3 border-b border-mist-dark">
+            <h2 class="text-lg font-semibold text-ink">Bakery</h2>
+        </div>
+        
+        <!-- Bread Item -->
+        <div class="flex items-center px-4 py-3 border-b border-mist-dark">
+            <label class="flex items-center flex-1">
+                <input type="checkbox" class="w-5 h-5 text-accent bg-paper border-2 border-mist-dark rounded focus:ring-accent focus:ring-2">
+                <div class="ml-3 flex-1">
+                    <div class="text-base text-ink">Whole wheat bread</div>
+                    <div class="text-sm text-secondary-text">Sliced</div>
+                </div>
+            </label>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center bg-mist rounded-lg">
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-minus text-secondary-text text-sm"></i>
+                    </button>
+                    <span class="px-3 text-sm font-medium text-ink">1</span>
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-plus text-secondary-text text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Item Input -->
+        <div class="px-4 py-3">
+            <div class="relative">
+                <input type="text" placeholder="Add bakery item..." class="w-full bg-mist border-0 rounded-lg px-4 py-3 text-base placeholder-secondary-text focus:ring-2 focus:ring-accent focus:outline-none">
+                <div class="absolute right-3 top-3 text-secondary-text text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+            </div>
+            <div class="mt-2 text-xs text-secondary-text">
+                <i class="fa-solid fa-lightbulb mr-1"></i>
+                Auto-categorizing to Bakery
+            </div>
+        </div>
+    </section>
+    
+    <!-- Produce Section -->
+    <section id="produce-section" class="bg-paper mb-2">
+        <div class="px-4 py-3 border-b border-mist-dark">
+            <h2 class="text-lg font-semibold text-ink">Produce</h2>
+        </div>
+        
+        <!-- Bananas Item -->
+        <div class="flex items-center px-4 py-3 border-b border-mist-dark">
+            <label class="flex items-center flex-1">
+                <input type="checkbox" class="w-5 h-5 text-accent bg-paper border-2 border-mist-dark rounded focus:ring-accent focus:ring-2">
+                <div class="ml-3 flex-1">
+                    <div class="text-base text-ink">Bananas</div>
+                    <div class="text-sm text-secondary-text">Organic, ripe</div>
+                </div>
+            </label>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center bg-mist rounded-lg">
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-minus text-secondary-text text-sm"></i>
+                    </button>
+                    <span class="px-3 text-sm font-medium text-ink">6</span>
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-plus text-secondary-text text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Apples Item -->
+        <div class="flex items-center px-4 py-3 border-b border-mist-dark">
+            <label class="flex items-center flex-1">
+                <input type="checkbox" class="w-5 h-5 text-accent bg-paper border-2 border-mist-dark rounded focus:ring-accent focus:ring-2">
+                <div class="ml-3 flex-1">
+                    <div class="text-base text-ink">Apples</div>
+                    <div class="text-sm text-secondary-text">Honeycrisp</div>
+                </div>
+            </label>
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center bg-mist rounded-lg">
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-minus text-secondary-text text-sm"></i>
+                    </button>
+                    <span class="px-3 text-sm font-medium text-ink">4</span>
+                    <button class="p-2 tap-target">
+                        <i class="fa-solid fa-plus text-secondary-text text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Add Item Input -->
+        <div class="px-4 py-3">
+            <div class="relative">
+                <input type="text" placeholder="Add produce item..." class="w-full bg-mist border-0 rounded-lg px-4 py-3 text-base placeholder-secondary-text focus:ring-2 focus:ring-accent focus:outline-none">
+                <div class="absolute right-3 top-3 text-secondary-text text-sm">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+            </div>
+            <div class="mt-2 text-xs text-secondary-text">
+                <i class="fa-solid fa-lightbulb mr-1"></i>
+                Auto-categorizing to Produce
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Bottom Sheet Overlay -->
+<div id="bottom-sheet-overlay" class="fixed inset-0 bg-black bg-opacity-25 z-50 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+<!-- Bottom Sheet -->
+<div id="bottom-sheet" class="fixed bottom-0 left-0 right-0 bg-paper rounded-t-3xl z-50 transform translate-y-full transition-transform duration-300">
+    <div class="p-4">
+        <div class="w-12 h-1 bg-mist-dark rounded-full mx-auto mb-4"></div>
+        
+        <div class="mb-4">
+            <h3 class="text-lg font-semibold text-ink mb-2">Frequently Bought</h3>
+            <p class="text-sm text-secondary-text">Tap to add to your list</p>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-3 mb-6">
+            <button class="flex items-center p-3 bg-mist rounded-xl tap-target">
+                <div class="w-8 h-8 bg-accent/10 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-egg text-accent text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <div class="text-sm font-medium text-ink">Eggs</div>
+                    <div class="text-xs text-secondary-text">Usually buy</div>
+                </div>
+            </button>
+            
+            <button class="flex items-center p-3 bg-mist rounded-xl tap-target">
+                <div class="w-8 h-8 bg-accent/10 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-bottle-water text-accent text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <div class="text-sm font-medium text-ink">Orange juice</div>
+                    <div class="text-xs text-secondary-text">Often forgotten</div>
+                </div>
+            </button>
+            
+            <button class="flex items-center p-3 bg-mist rounded-xl tap-target">
+                <div class="w-8 h-8 bg-accent/10 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-cookie-bite text-accent text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <div class="text-sm font-medium text-ink">Cookies</div>
+                    <div class="text-xs text-secondary-text">Weekend treat</div>
+                </div>
+            </button>
+            
+            <button class="flex items-center p-3 bg-mist rounded-xl tap-target">
+                <div class="w-8 h-8 bg-accent/10 rounded-lg flex items-center justify-center mr-3">
+                    <i class="fa-solid fa-soap text-accent text-sm"></i>
+                </div>
+                <div class="text-left">
+                    <div class="text-sm font-medium text-ink">Dish soap</div>
+                    <div class="text-xs text-secondary-text">Running low</div>
+                </div>
+            </button>
+        </div>
+        
+        <!-- Dot Tip -->
+        <div class="bg-accent/5 border border-accent/20 rounded-xl p-4 mb-4">
+            <div class="flex items-start">
+                <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center mr-3 mt-0.5 flex-shrink-0">
+                    <div class="w-3 h-3 bg-white rounded-full"></div>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm text-ink">Want me to remind you when near your usual store?</p>
+                    <div class="flex space-x-2 mt-3">
+                        <button class="bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium tap-target">Yes, please</button>
+                        <button class="text-accent px-4 py-2 text-sm font-medium tap-target">Not now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Dot Orb -->
+<div id="dot-orb" class="fixed bottom-24 right-4 w-11 h-11 bg-accent rounded-full shadow-lg flex items-center justify-center z-40 tap-target">
+    <div class="w-3 h-3 bg-white rounded-full"></div>
+    <div class="absolute inset-0 bg-accent rounded-full opacity-30 animate-pulse"></div>
+</div>
+
+<!-- Bottom Tab Bar -->
+<nav id="tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-dark z-30">
+    <div class="flex items-center justify-around py-2">
+        <span class="flex flex-col items-center py-2 px-3 tap-target cursor-pointer">
+            <i class="fa-solid fa-house text-secondary-text text-lg mb-1"></i>
+            <span class="text-xs text-secondary-text">Home</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 tap-target cursor-pointer">
+            <i class="fa-regular fa-calendar text-secondary-text text-lg mb-1"></i>
+            <span class="text-xs text-secondary-text">Calendar</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 tap-target cursor-pointer">
+            <i class="fa-regular fa-note-sticky text-secondary-text text-lg mb-1"></i>
+            <span class="text-xs text-secondary-text">Notes</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 tap-target cursor-pointer">
+            <i class="fa-solid fa-list-check text-accent text-lg mb-1"></i>
+            <span class="text-xs text-accent font-medium">Lists</span>
+        </span>
+        <span class="flex flex-col items-center py-2 px-3 tap-target cursor-pointer">
+            <i class="fa-solid fa-repeat text-secondary-text text-lg mb-1"></i>
+            <span class="text-xs text-secondary-text">Routines</span>
+        </span>
+    </div>
+</nav>
+
+<script>
+// Bottom sheet functionality
+const bottomSheet = document.getElementById('bottom-sheet');
+const bottomSheetOverlay = document.getElementById('bottom-sheet-overlay');
+const dotOrb = document.getElementById('dot-orb');
+
+// Show bottom sheet on page load (simulating suggestions)
+setTimeout(() => {
+    showBottomSheet();
+}, 1000);
+
+function showBottomSheet() {
+    bottomSheetOverlay.classList.remove('opacity-0', 'pointer-events-none');
+    bottomSheetOverlay.classList.add('opacity-100');
+    bottomSheet.classList.remove('translate-y-full');
+}
+
+function hideBottomSheet() {
+    bottomSheetOverlay.classList.add('opacity-0', 'pointer-events-none');
+    bottomSheetOverlay.classList.remove('opacity-100');
+    bottomSheet.classList.add('translate-y-full');
+}
+
+// Hide bottom sheet when tapping overlay
+bottomSheetOverlay.addEventListener('click', hideBottomSheet);
+
+// Dot orb interaction
+dotOrb.addEventListener('click', () => {
+    // Simulate Dot command panel opening
+    alert('Dot command panel would open here');
+});
+
+// Add tap target styles
+const style = document.createElement('style');
+style.textContent = `
+    .tap-target {
+        min-width: 48px;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 200ms ease-in-out;
+    }
+    .tap-target:active {
+        transform: scale(0.95);
+        opacity: 0.7;
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+
+</body></html>

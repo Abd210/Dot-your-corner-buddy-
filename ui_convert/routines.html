@@ -1,0 +1,313 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+        .dot-orb {
+            background: linear-gradient(135deg, #5568FF 0%, #667EEA 100%);
+            box-shadow: 0 4px 16px rgba(85, 104, 255, 0.3);
+        }
+        .dot-orb.active {
+            box-shadow: 0 4px 20px rgba(85, 104, 255, 0.5);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .card-shadow {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "inter": [
+          "Inter",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper font-sans">
+    <!-- Header -->
+    <header id="header" class="bg-paper border-b border-mist-border px-4 py-4 sticky top-0 z-40">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-semibold text-ink">Routines</h1>
+            <button class="p-2 rounded-lg hover:bg-mist transition-colors">
+                <i class="fa-solid fa-magnifying-glass text-secondary-text text-lg"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pb-32">
+        <!-- Routines List -->
+        <section id="routines-list" class="px-4 py-6 space-y-4">
+            <!-- Sunday Reset Routine -->
+            <div id="routine-card-1" class="bg-paper rounded-xl p-4 card-shadow border border-mist-border">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-ink mb-1">Sunday Reset</h3>
+                        <div class="flex items-center space-x-4 text-sm text-secondary-text">
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-calendar text-xs mr-1"></i>
+                                Weekly
+                            </span>
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-clock text-xs mr-1"></i>
+                                Next: Today 2:00 PM
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-3">
+                        <span class="text-xs text-secondary-text bg-mist px-2 py-1 rounded-full">8 steps</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-1 bg-accent rounded-full"></div>
+                        <span class="text-xs text-secondary-text">Progress: 0/8</span>
+                    </div>
+                    <button class="bg-accent text-paper px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-colors">
+                        Start
+                    </button>
+                </div>
+            </div>
+
+            <!-- Morning Prep Routine -->
+            <div id="routine-card-2" class="bg-paper rounded-xl p-4 card-shadow border border-mist-border">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-ink mb-1">Morning Prep</h3>
+                        <div class="flex items-center space-x-4 text-sm text-secondary-text">
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-calendar text-xs mr-1"></i>
+                                Daily
+                            </span>
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-clock text-xs mr-1"></i>
+                                Next: Tomorrow 7:00 AM
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-3">
+                        <span class="text-xs text-secondary-text bg-mist px-2 py-1 rounded-full">5 steps</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-1 bg-success rounded-full"></div>
+                        <span class="text-xs text-secondary-text">Completed today</span>
+                    </div>
+                    <button class="bg-mist text-secondary-text px-4 py-2 rounded-full text-sm font-medium">
+                        Done
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trip Packing Routine -->
+            <div id="routine-card-3" class="bg-paper rounded-xl p-4 card-shadow border border-mist-border">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-ink mb-1">Trip Packing</h3>
+                        <div class="flex items-center space-x-4 text-sm text-secondary-text">
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-calendar text-xs mr-1"></i>
+                                As needed
+                            </span>
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-clock text-xs mr-1"></i>
+                                Last used: 2 weeks ago
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-3">
+                        <span class="text-xs text-secondary-text bg-mist px-2 py-1 rounded-full">12 steps</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-1 bg-mist-border rounded-full"></div>
+                        <span class="text-xs text-secondary-text">Ready to use</span>
+                    </div>
+                    <button class="bg-accent text-paper px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-colors">
+                        Start
+                    </button>
+                </div>
+            </div>
+
+            <!-- Workout Recovery Routine -->
+            <div id="routine-card-4" class="bg-paper rounded-xl p-4 card-shadow border border-mist-border">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-ink mb-1">Workout Recovery</h3>
+                        <div class="flex items-center space-x-4 text-sm text-secondary-text">
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-calendar text-xs mr-1"></i>
+                                3x per week
+                            </span>
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-clock text-xs mr-1"></i>
+                                Next: Tomorrow 6:00 PM
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-3">
+                        <span class="text-xs text-secondary-text bg-mist px-2 py-1 rounded-full">6 steps</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-1 bg-warning rounded-full"></div>
+                        <span class="text-xs text-secondary-text">Progress: 3/6</span>
+                    </div>
+                    <button class="bg-accent text-paper px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-colors">
+                        Continue
+                    </button>
+                </div>
+            </div>
+
+            <!-- Monthly Review Routine -->
+            <div id="routine-card-5" class="bg-paper rounded-xl p-4 card-shadow border border-mist-border">
+                <div class="flex items-start justify-between mb-3">
+                    <div class="flex-1">
+                        <h3 class="text-lg font-medium text-ink mb-1">Monthly Review</h3>
+                        <div class="flex items-center space-x-4 text-sm text-secondary-text">
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-calendar text-xs mr-1"></i>
+                                Monthly
+                            </span>
+                            <span class="flex items-center">
+                                <i class="fa-regular fa-clock text-xs mr-1"></i>
+                                Next: Oct 1, 10:00 AM
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-3">
+                        <span class="text-xs text-secondary-text bg-mist px-2 py-1 rounded-full">10 steps</span>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-8 h-1 bg-mist-border rounded-full"></div>
+                        <span class="text-xs text-secondary-text">Scheduled</span>
+                    </div>
+                    <button class="bg-accent text-paper px-4 py-2 rounded-full text-sm font-medium hover:bg-blue-600 transition-colors">
+                        Start
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Create Routine CTA -->
+        <section id="create-routine-cta" class="px-4 py-6">
+            <button class="w-full bg-accent text-paper py-4 rounded-xl font-medium text-base hover:bg-blue-600 transition-colors flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-plus text-sm"></i>
+                <span>Create routine</span>
+            </button>
+        </section>
+    </main>
+
+    <!-- Floating Dot Orb -->
+    <div id="dot-orb" class="fixed bottom-20 right-4 w-11 h-11 dot-orb rounded-full flex items-center justify-center z-50 cursor-pointer">
+        <div class="w-2 h-2 bg-paper rounded-full"></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-border px-4 py-2 z-40">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-house text-lg text-secondary-text mb-1"></i>
+                <span class="text-xs text-secondary-text">Home</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-regular fa-calendar text-lg text-secondary-text mb-1"></i>
+                <span class="text-xs text-secondary-text">Calendar</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-regular fa-note-sticky text-lg text-secondary-text mb-1"></i>
+                <span class="text-xs text-secondary-text">Notes</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-list text-lg text-secondary-text mb-1"></i>
+                <span class="text-xs text-secondary-text">Lists</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-repeat text-lg text-accent mb-1"></i>
+                <span class="text-xs text-accent font-medium">Routines</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Tap card to navigate to routine detail
+        document.querySelectorAll('[id^="routine-card-"]').forEach(card => {
+            card.addEventListener('click', function() {
+                console.log('Navigate to routine detail');
+            });
+        });
+
+        // Dot orb interaction
+        document.getElementById('dot-orb').addEventListener('click', function() {
+            this.classList.toggle('active');
+            console.log('Dot activated');
+        });
+
+        // Create routine button
+        document.querySelector('#create-routine-cta button').addEventListener('click', function() {
+            console.log('Navigate to Routine Builder');
+        });
+
+        // Start/Continue buttons
+        document.querySelectorAll('button:contains("Start"), button:contains("Continue")').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                console.log('Start/Continue routine');
+            });
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,302 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent-blue": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper text-ink">
+    
+    <!-- Header -->
+    <header id="header" class="bg-paper border-b border-mist-border px-4 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button class="p-2 -ml-2 rounded-full hover:bg-mist">
+                    <i class="fas fa-chevron-left text-secondary-text text-lg"></i>
+                </button>
+                <h1 class="text-2xl font-semibold text-ink">Activity</h1>
+            </div>
+            <button class="p-2 rounded-full hover:bg-mist">
+                <i class="fas fa-ellipsis-h text-secondary-text"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pb-32">
+        
+        <!-- Confirmations Section -->
+        <section id="confirmations-section" class="px-4 py-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-ink">Confirmations</h2>
+                <span class="text-sm text-secondary-text">2</span>
+            </div>
+            
+            <!-- Confirmation Card 1 -->
+            <div id="confirmation-card-1" class="bg-paper border border-mist-border rounded-xl p-4 mb-3 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-calendar-plus text-success text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-ink font-medium mb-1">Added Away — Fri–Sun (All-day)</p>
+                        <p class="text-xs text-secondary-text mb-3">Created busy block for your trip</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 bg-mist rounded-lg text-xs font-medium text-ink hover:bg-mist-border">
+                                <i class="fas fa-undo text-xs mr-1"></i>Undo
+                            </button>
+                            <span class="text-xs text-secondary-text">2 min ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Confirmation Card 2 -->
+            <div id="confirmation-card-2" class="bg-paper border border-mist-border rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-accent-blue/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shopping-bag text-accent-blue text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-ink font-medium mb-1">Created Shopping — Tomorrow</p>
+                        <p class="text-xs text-secondary-text mb-3">3 items: milk, bread, juice</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 bg-mist rounded-lg text-xs font-medium text-ink hover:bg-mist-border">
+                                <i class="fas fa-undo text-xs mr-1"></i>Undo
+                            </button>
+                            <span class="text-xs text-secondary-text">12 min ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reminders Section -->
+        <section id="reminders-section" class="px-4 py-6 border-t border-mist-border">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-ink">Reminders</h2>
+                <span class="text-sm text-secondary-text">1</span>
+            </div>
+            
+            <!-- Reminder Card -->
+            <div id="reminder-card-1" class="bg-paper border border-mist-border rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-warning/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-clock text-warning text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-ink font-medium mb-1">Pack for trip</p>
+                        <p class="text-xs text-secondary-text mb-3">Tomorrow at 6:00 PM</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 bg-accent-blue text-paper rounded-lg text-xs font-medium hover:bg-accent-blue/90">
+                                <i class="fas fa-check text-xs mr-1"></i>Done
+                            </button>
+                            <button class="px-3 py-1.5 bg-mist rounded-lg text-xs font-medium text-ink hover:bg-mist-border">
+                                <i class="fas fa-snooze text-xs mr-1"></i>Snooze
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suggestions Section -->
+        <section id="suggestions-section" class="px-4 py-6 border-t border-mist-border">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-ink">Suggestions</h2>
+                <span class="text-sm text-secondary-text">2</span>
+            </div>
+            
+            <!-- Suggestion Card 1 -->
+            <div id="suggestion-card-1" class="bg-paper border border-mist-border rounded-xl p-4 mb-3 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-accent-blue/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-lightbulb text-accent-blue text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-ink font-medium mb-1">Add packing list for trip?</p>
+                        <p class="text-xs text-secondary-text mb-3">Based on 3-day duration and weather forecast</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 bg-accent-blue text-paper rounded-lg text-xs font-medium hover:bg-accent-blue/90">
+                                <i class="fas fa-check text-xs mr-1"></i>Accept
+                            </button>
+                            <button class="px-3 py-1.5 bg-mist rounded-lg text-xs font-medium text-ink hover:bg-mist-border">
+                                <i class="fas fa-times text-xs mr-1"></i>Decline
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestion Card 2 -->
+            <div id="suggestion-card-2" class="bg-paper border border-mist-border rounded-xl p-4 shadow-sm">
+                <div class="flex items-start space-x-3">
+                    <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-repeat text-success text-sm"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-ink font-medium mb-1">Make grocery list weekly?</p>
+                        <p class="text-xs text-secondary-text mb-3">Repeat every Friday at 5:30 PM</p>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1.5 bg-accent-blue text-paper rounded-lg text-xs font-medium hover:bg-accent-blue/90">
+                                <i class="fas fa-check text-xs mr-1"></i>Accept
+                            </button>
+                            <button class="px-3 py-1.5 bg-mist rounded-lg text-xs font-medium text-ink hover:bg-mist-border">
+                                <i class="fas fa-times text-xs mr-1"></i>Decline
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State (Hidden when there are items) -->
+        <div id="empty-state" class="hidden px-4 py-16 text-center">
+            <div class="w-16 h-16 bg-mist rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check-circle text-success text-2xl"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-ink mb-2">You're all caught up</h3>
+            <p class="text-sm text-secondary-text">No new activity right now</p>
+        </div>
+    </main>
+
+    <!-- Dot Orb -->
+    <div id="dot-orb" class="fixed bottom-24 right-4 w-11 h-11 bg-accent-blue rounded-full shadow-lg flex items-center justify-center z-50 hover:scale-105 transition-transform duration-200">
+        <div class="w-2 h-2 bg-paper rounded-full"></div>
+        <div class="absolute inset-0 bg-accent-blue/20 rounded-full animate-pulse"></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-border px-4 py-2">
+        <div class="flex items-center justify-around">
+            <button class="flex flex-col items-center py-2 px-3 rounded-lg">
+                <i class="fas fa-home text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Home</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 rounded-lg">
+                <i class="fas fa-calendar text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Calendar</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 rounded-lg">
+                <i class="fas fa-sticky-note text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Notes</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 rounded-lg">
+                <i class="fas fa-list text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Lists</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3 rounded-lg bg-accent-blue">
+                <i class="fas fa-bell text-paper text-lg mb-1"></i>
+                <span class="text-xs text-paper">Activity</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Snooze functionality
+        function showSnoozeOptions(cardId) {
+            const options = ['15 min', '1 hour', 'Tomorrow', 'Custom'];
+            const optionsHtml = options.map(option => 
+                `<button class="block w-full text-left px-4 py-2 text-sm hover:bg-mist" onclick="snoozeReminder('${cardId}', '${option}')">${option}</button>`
+            ).join('');
+            
+            // Show snooze popup (simplified for demo)
+            alert('Snooze options: ' + options.join(', '));
+        }
+
+        function snoozeReminder(cardId, duration) {
+            console.log(`Snoozed ${cardId} for ${duration}`);
+        }
+
+        // Handle suggestion responses
+        function acceptSuggestion(cardId) {
+            document.getElementById(cardId).style.opacity = '0.5';
+            setTimeout(() => {
+                document.getElementById(cardId).remove();
+            }, 300);
+        }
+
+        function declineSuggestion(cardId) {
+            document.getElementById(cardId).style.opacity = '0.5';
+            setTimeout(() => {
+                document.getElementById(cardId).remove();
+            }, 300);
+        }
+
+        // Undo functionality
+        function undoAction(cardId) {
+            document.getElementById(cardId).style.opacity = '0.5';
+            setTimeout(() => {
+                document.getElementById(cardId).remove();
+            }, 300);
+        }
+
+        // Check if should show empty state
+        function checkEmptyState() {
+            const sections = ['confirmations-section', 'reminders-section', 'suggestions-section'];
+            const hasItems = sections.some(sectionId => {
+                const section = document.getElementById(sectionId);
+                return section && section.querySelectorAll('[id*="card"]').length > 0;
+            });
+            
+            if (!hasItems) {
+                document.getElementById('empty-state').classList.remove('hidden');
+            }
+        }
+
+        // Dot orb interaction
+        document.getElementById('dot-orb').addEventListener('click', function() {
+            // Open command interface (simplified for demo)
+            console.log('Dot orb tapped');
+        });
+    </script>
+
+
+</body></html>

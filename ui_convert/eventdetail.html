@@ -1,0 +1,318 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        * { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper">
+
+<!-- Header -->
+<header id="header" class="bg-paper border-b border-mist-border px-4 py-3">
+    <div class="flex items-center justify-between">
+        <button class="p-2 -ml-2">
+            <i class="fa-solid fa-chevron-left text-ink text-lg"></i>
+        </button>
+        <h1 class="text-ink text-lg font-semibold">New Event</h1>
+        <div class="w-8"></div>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main id="main-content" class="flex-1 overflow-y-auto pb-32">
+    <!-- Title Input -->
+    <section id="title-section" class="px-4 pt-6 pb-4">
+        <div class="space-y-2">
+            <label class="text-ink text-sm font-medium">Title</label>
+            <input type="text" placeholder="Event title" class="w-full px-4 py-3 bg-paper border border-mist-border rounded-xl text-ink placeholder-secondary-text focus:border-accent focus:outline-none">
+            <div class="flex gap-2 mt-3">
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">Away</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">Focus</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">Meeting</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Date & Time -->
+    <section id="datetime-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <label class="text-ink text-sm font-medium">All-day</label>
+                <button class="w-12 h-6 bg-mist rounded-full relative transition-colors duration-200">
+                    <div class="w-5 h-5 bg-paper rounded-full absolute top-0.5 left-0.5 shadow-sm transition-transform duration-200"></div>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="text-secondary-text text-xs mb-1 block">Date</label>
+                    <button class="w-full px-4 py-3 bg-mist rounded-xl text-ink text-left">
+                        <span>Today</span>
+                    </button>
+                </div>
+                <div>
+                    <label class="text-secondary-text text-xs mb-1 block">Time</label>
+                    <button class="w-full px-4 py-3 bg-mist rounded-xl text-ink text-left">
+                        <span>2:00 PM</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div>
+                <label class="text-secondary-text text-xs mb-2 block">Duration</label>
+                <div class="flex gap-2">
+                    <button class="px-3 py-1.5 bg-accent text-paper text-sm rounded-full">30m</button>
+                    <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">1h</button>
+                    <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">2h</button>
+                    <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">3d</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Status & Location -->
+    <section id="status-location-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-4">
+            <div class="flex items-center justify-between">
+                <label class="text-ink text-sm font-medium">Show as busy</label>
+                <button class="w-12 h-6 bg-accent rounded-full relative">
+                    <div class="w-5 h-5 bg-paper rounded-full absolute top-0.5 right-0.5 shadow-sm"></div>
+                </button>
+            </div>
+            
+            <div>
+                <label class="text-ink text-sm font-medium mb-2 block">Location</label>
+                <div class="space-y-3">
+                    <input type="text" placeholder="Add location" class="w-full px-4 py-3 bg-paper border border-mist-border rounded-xl text-ink placeholder-secondary-text focus:border-accent focus:outline-none">
+                    <div class="h-24 bg-mist rounded-xl flex items-center justify-center">
+                        <img class="w-full h-full object-cover rounded-xl" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/866f4ede3c-ef47fc328d8df3de5918.png" alt="simple map interface with location pin, clean minimal design">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reminders -->
+    <section id="reminders-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-3">
+            <label class="text-ink text-sm font-medium">Reminders</label>
+            <div class="flex flex-wrap gap-2">
+                <button class="px-3 py-1.5 bg-accent text-paper text-sm rounded-full">At time</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">5m</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">30m</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">1h</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full border border-mist-border">Custom</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Buffer -->
+    <section id="travel-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-3">
+            <div class="flex items-center justify-between">
+                <label class="text-ink text-sm font-medium">Travel buffer</label>
+                <button class="w-12 h-6 bg-mist rounded-full relative">
+                    <div class="w-5 h-5 bg-paper rounded-full absolute top-0.5 left-0.5 shadow-sm"></div>
+                </button>
+            </div>
+            <div class="flex gap-2 opacity-50">
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">15m</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">30m</button>
+                <button class="px-3 py-1.5 bg-mist text-secondary-text text-sm rounded-full">1h</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notes -->
+    <section id="notes-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-2">
+            <label class="text-ink text-sm font-medium">Notes</label>
+            <textarea placeholder="Add notes..." rows="3" class="w-full px-4 py-3 bg-paper border border-mist-border rounded-xl text-ink placeholder-secondary-text focus:border-accent focus:outline-none resize-none"></textarea>
+        </div>
+    </section>
+
+    <!-- Participants -->
+    <section id="participants-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-3">
+            <div class="flex items-center justify-between">
+                <label class="text-ink text-sm font-medium">Participants</label>
+                <span class="text-secondary-text text-xs">Optional</span>
+            </div>
+            <button class="w-full px-4 py-3 bg-mist rounded-xl text-secondary-text text-left flex items-center gap-3">
+                <i class="fa-solid fa-plus text-sm"></i>
+                <span>Add participants</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Connected Services -->
+    <section id="connections-section" class="px-4 py-4 border-t border-mist-border">
+        <div class="space-y-3">
+            <label class="text-ink text-sm font-medium">Connected</label>
+            <div class="flex gap-3">
+                <button class="flex items-center gap-2 px-3 py-2 bg-mist rounded-lg">
+                    <i class="fa-solid fa-calendar text-accent text-sm"></i>
+                    <span class="text-secondary-text text-sm">Calendar</span>
+                </button>
+                <button class="flex items-center gap-2 px-3 py-2 bg-mist rounded-lg">
+                    <i class="fa-solid fa-repeat text-secondary-text text-sm"></i>
+                    <span class="text-secondary-text text-sm">Routines</span>
+                </button>
+                <button class="flex items-center gap-2 px-3 py-2 bg-mist rounded-lg">
+                    <i class="fa-solid fa-note-sticky text-secondary-text text-sm"></i>
+                    <span class="text-secondary-text text-sm">Notes</span>
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer id="footer" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-border p-4">
+    <div class="space-y-4">
+        <!-- Suggestion Row -->
+        <div class="flex gap-2 justify-center">
+            <button class="flex items-center gap-1 px-3 py-1 bg-mist rounded-full">
+                <div class="w-2 h-2 bg-accent rounded-full"></div>
+                <span class="text-secondary-text text-xs">Pack list?</span>
+            </button>
+            <button class="flex items-center gap-1 px-3 py-1 bg-mist rounded-full">
+                <div class="w-2 h-2 bg-warning rounded-full"></div>
+                <span class="text-secondary-text text-xs">Auto-move if conflict?</span>
+            </button>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="flex gap-3">
+            <button class="flex-1 py-4 bg-accent text-paper font-medium rounded-xl">
+                Save Event
+            </button>
+            <button class="px-6 py-4 text-destructive border border-mist-border rounded-xl">
+                Delete
+            </button>
+        </div>
+    </div>
+</footer>
+
+<!-- Floating Dot Orb -->
+<div id="dot-orb" class="fixed bottom-24 right-4 w-11 h-11 bg-accent rounded-full shadow-lg flex items-center justify-center">
+    <div class="w-2 h-2 bg-paper rounded-full"></div>
+</div>
+
+<script>
+// Toggle switches
+document.querySelectorAll('button[class*="w-12 h-6"]').forEach(toggle => {
+    toggle.addEventListener('click', function() {
+        const isActive = this.classList.contains('bg-accent');
+        const slider = this.querySelector('div');
+        
+        if (isActive) {
+            this.classList.remove('bg-accent');
+            this.classList.add('bg-mist');
+            slider.classList.remove('right-0.5');
+            slider.classList.add('left-0.5');
+        } else {
+            this.classList.remove('bg-mist');
+            this.classList.add('bg-accent');
+            slider.classList.remove('left-0.5');
+            slider.classList.add('right-0.5');
+        }
+    });
+});
+
+// Duration pills selection
+document.querySelectorAll('#datetime-section .flex.gap-2 button').forEach(pill => {
+    pill.addEventListener('click', function() {
+        // Remove active state from all pills
+        this.parentElement.querySelectorAll('button').forEach(btn => {
+            btn.classList.remove('bg-accent', 'text-paper');
+            btn.classList.add('bg-mist', 'text-secondary-text');
+        });
+        
+        // Add active state to clicked pill
+        this.classList.remove('bg-mist', 'text-secondary-text');
+        this.classList.add('bg-accent', 'text-paper');
+    });
+});
+
+// Reminder chips selection
+document.querySelectorAll('#reminders-section .flex-wrap button').forEach(chip => {
+    chip.addEventListener('click', function() {
+        if (this.classList.contains('bg-accent')) {
+            this.classList.remove('bg-accent', 'text-paper');
+            this.classList.add('bg-mist', 'text-secondary-text');
+        } else {
+            this.classList.remove('bg-mist', 'text-secondary-text');
+            this.classList.add('bg-accent', 'text-paper');
+        }
+    });
+});
+
+// Travel buffer pills
+document.querySelectorAll('#travel-section .flex.gap-2 button').forEach(pill => {
+    pill.addEventListener('click', function() {
+        const travelToggle = document.querySelector('#travel-section button[class*="w-12 h-6"]');
+        const isEnabled = travelToggle.classList.contains('bg-accent');
+        
+        if (isEnabled) {
+            this.parentElement.querySelectorAll('button').forEach(btn => {
+                btn.classList.remove('bg-accent', 'text-paper');
+                btn.classList.add('bg-mist', 'text-secondary-text');
+            });
+            
+            this.classList.remove('bg-mist', 'text-secondary-text');
+            this.classList.add('bg-accent', 'text-paper');
+        }
+    });
+});
+</script>
+
+
+</body></html>

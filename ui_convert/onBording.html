@@ -1,0 +1,230 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none; }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper-white": "#FFFFFF",
+        "mist-grey": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent-blue": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper-white">
+
+<!-- Screen 1: Splash -->
+<div id="splash-screen" class="flex flex-col items-center justify-between h-screen bg-paper-white px-6 py-12">
+    <!-- Logo and Tagline -->
+    <div id="logo-section" class="flex flex-col items-center justify-center flex-1">
+        <div class="w-32 h-32 bg-accent-blue rounded-full flex items-center justify-center mb-8 shadow-lg">
+            <div class="w-6 h-6 bg-paper-white rounded-full"></div>
+        </div>
+        <h1 class="text-ink text-3xl font-semibold mb-2">Dot</h1>
+        <p class="text-secondary-text text-lg">Tell Dot. Done.</p>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div id="action-buttons" class="w-full space-y-4">
+        <button class="w-full bg-accent-blue text-paper-white py-4 px-6 rounded-full text-lg font-medium">
+            Get started
+        </button>
+        <button class="w-full border-2 border-mist-border text-ink py-4 px-6 rounded-full text-lg font-medium">
+            Learn more
+        </button>
+    </div>
+    
+    <!-- Skip Link -->
+    <div id="skip-section" class="mt-6">
+        <button class="text-secondary-text text-base underline">
+            Continue without account
+        </button>
+    </div>
+</div>
+
+<!-- Screen 2: What Dot Does -->
+<div id="features-screen" class="hidden flex flex-col h-screen bg-paper-white px-6 py-12">
+    <!-- Header -->
+    <div id="features-header" class="text-center mb-12">
+        <h1 class="text-ink text-3xl font-semibold mb-4">What Dot does</h1>
+        <p class="text-secondary-text text-lg">Your personal assistant that understands and acts</p>
+    </div>
+    
+    <!-- Feature Cards -->
+    <div id="feature-cards" class="flex-1 space-y-6">
+        <div class="bg-mist-grey rounded-xl p-6 border border-mist-border">
+            <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mb-4">
+                <i class="fa-solid fa-calendar-days text-paper-white text-xl"></i>
+            </div>
+            <h3 class="text-ink text-xl font-semibold mb-2">Organize your time</h3>
+            <p class="text-secondary-text text-base">Schedule events, block time, and manage your calendar with natural language</p>
+        </div>
+        
+        <div class="bg-mist-grey rounded-xl p-6 border border-mist-border">
+            <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mb-4">
+                <i class="fa-solid fa-note-sticky text-paper-white text-xl"></i>
+            </div>
+            <h3 class="text-ink text-xl font-semibold mb-2">Capture &amp; enhance notes</h3>
+            <p class="text-secondary-text text-base">Take quick notes and let Dot improve them with structure and insights</p>
+        </div>
+        
+        <div class="bg-mist-grey rounded-xl p-6 border border-mist-border">
+            <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mb-4">
+                <i class="fa-solid fa-list-check text-paper-white text-xl"></i>
+            </div>
+            <h3 class="text-ink text-xl font-semibold mb-2">Lists &amp; reminders</h3>
+            <p class="text-secondary-text text-base">Create smart lists and get reminders that adapt to your habits</p>
+        </div>
+    </div>
+    
+    <!-- Continue Button -->
+    <div id="features-continue" class="mt-8">
+        <button class="w-full bg-accent-blue text-paper-white py-4 px-6 rounded-full text-lg font-medium">
+            Continue
+        </button>
+    </div>
+</div>
+
+<!-- Screen 3: Permissions Primer -->
+<div id="permissions-screen" class="hidden flex flex-col h-screen bg-paper-white px-6 py-12">
+    <!-- Header -->
+    <div id="permissions-header" class="text-center mb-12">
+        <h1 class="text-ink text-3xl font-semibold mb-4">Let's set you up</h1>
+        <p class="text-secondary-text text-lg">Dot works better with these optional permissions</p>
+    </div>
+    
+    <!-- Permission Cards -->
+    <div id="permission-cards" class="flex-1 space-y-6">
+        <div class="bg-mist-grey rounded-xl p-6 border border-mist-border">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-microphone text-paper-white text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-ink text-lg font-semibold">Microphone</h3>
+                    <p class="text-secondary-text text-sm">Speak commands naturally</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-mist-grey rounded-xl p-6 border border-mist-border">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-bell text-paper-white text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-ink text-lg font-semibold">Notifications</h3>
+                    <p class="text-secondary-text text-sm">Get gentle reminders and updates</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-mist-grey rounded-xl p-6 border border-mist-border">
+            <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mr-4">
+                    <i class="fa-solid fa-calendar text-paper-white text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-ink text-lg font-semibold">Calendar</h3>
+                    <p class="text-secondary-text text-sm">Sync with your existing events</p>
+                    <span class="text-xs text-secondary-text bg-mist-border px-2 py-1 rounded-full mt-1 inline-block">Optional</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Action Buttons -->
+    <div id="permissions-actions" class="space-y-4 mt-8">
+        <button class="w-full bg-accent-blue text-paper-white py-4 px-6 rounded-full text-lg font-medium">
+            Continue
+        </button>
+        <button class="w-full text-secondary-text text-base">
+            I'll set this later
+        </button>
+    </div>
+</div>
+
+<!-- Dot Orb (Hidden on onboarding) -->
+<div id="dot-orb" class="hidden fixed bottom-20 right-6 w-11 h-11 bg-accent-blue rounded-full shadow-lg flex items-center justify-center z-50">
+    <div class="w-2 h-2 bg-paper-white rounded-full"></div>
+</div>
+
+<script>
+// Simple screen navigation for demo purposes
+let currentScreen = 0;
+const screens = ['splash-screen', 'features-screen', 'permissions-screen'];
+
+function showScreen(index) {
+    screens.forEach((screenId, i) => {
+        const screen = document.getElementById(screenId);
+        if (i === index) {
+            screen.classList.remove('hidden');
+        } else {
+            screen.classList.add('hidden');
+        }
+    });
+}
+
+// Add click handlers to buttons
+document.addEventListener('click', (e) => {
+    if (e.target.textContent.includes('Get started') || 
+        e.target.textContent.includes('Learn more') || 
+        e.target.textContent.includes('Continue without account')) {
+        currentScreen = 1;
+        showScreen(currentScreen);
+    } else if (e.target.textContent === 'Continue' && currentScreen === 1) {
+        currentScreen = 2;
+        showScreen(currentScreen);
+    } else if (e.target.textContent === 'Continue' && currentScreen === 2) {
+        // Would navigate to auth flow
+        alert('Next: Authentication flow');
+    } else if (e.target.textContent === "I'll set this later") {
+        // Would skip to main app
+        alert('Skipping to main app');
+    }
+});
+</script>
+
+
+</body></html>

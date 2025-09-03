@@ -1,0 +1,370 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent-blue": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "inter": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      },
+      "borderRadius": {
+        "card": "12px"
+      },
+      "boxShadow": {
+        "card": "0 4px 16px rgba(0, 0, 0, 0.08)"
+      }
+    }
+  }
+};</script>
+    
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper text-ink font-sans">
+    
+    <!-- Header -->
+    <header id="header" class="sticky top-0 bg-paper/95 backdrop-blur-sm z-40 border-b border-mist-border">
+        <div class="px-4 py-3">
+            <div class="flex items-center justify-between">
+                <h1 class="text-3xl font-semibold">Lists</h1>
+                <button class="w-10 h-10 rounded-full bg-mist flex items-center justify-center">
+                    <i class="fa-solid fa-magnifying-glass text-secondary-text text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pb-32">
+        
+        <!-- My Tasks Section -->
+        <section id="my-tasks-section" class="px-4 py-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">My Tasks</h2>
+                <button class="text-accent-blue text-sm font-medium">View All</button>
+            </div>
+            
+            <!-- Default List -->
+            <div id="default-task-list" class="bg-paper rounded-card shadow-card p-4 mb-4 border border-mist-border">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-accent-blue rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-check text-paper text-sm"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium">Today's Tasks</h3>
+                            <p class="text-sm text-secondary-text">5 of 8 completed</p>
+                        </div>
+                    </div>
+                    <div class="relative w-12 h-12">
+                        <svg class="w-12 h-12 transform -rotate-90" viewBox="0 0 36 36">
+                            <path d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831" fill="none" stroke="#EAECEF" stroke-width="2"></path>
+                            <path d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831" fill="none" stroke="#5568FF" stroke-width="2" stroke-dasharray="62.5, 100"></path>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-xs font-medium text-secondary-text">62%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-4 h-4 rounded-full border-2 border-mist-border bg-success flex items-center justify-center">
+                            <i class="fa-solid fa-check text-paper text-xs"></i>
+                        </div>
+                        <span class="text-sm text-secondary-text line-through">Review quarterly reports</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-4 h-4 rounded-full border-2 border-accent-blue"></div>
+                        <span class="text-sm">Call dentist for appointment</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-4 h-4 rounded-full border-2 border-accent-blue"></div>
+                        <span class="text-sm">Prepare presentation slides</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Lists Grid -->
+            <div id="other-lists-grid" class="grid grid-cols-2 gap-3">
+                <div class="bg-paper rounded-card shadow-card p-3 border border-mist-border">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-6 h-6 bg-warning rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-briefcase text-paper text-xs"></i>
+                        </div>
+                        <div class="relative w-8 h-8">
+                            <svg class="w-8 h-8 transform -rotate-90" viewBox="0 0 36 36">
+                                <path d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831" fill="none" stroke="#EAECEF" stroke-width="3"></path>
+                                <path d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="25, 100"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm mb-1">Work Projects</h3>
+                    <p class="text-xs text-secondary-text">2 of 8 done</p>
+                </div>
+
+                <div class="bg-paper rounded-card shadow-card p-3 border border-mist-border">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-6 h-6 bg-success rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-home text-paper text-xs"></i>
+                        </div>
+                        <div class="relative w-8 h-8">
+                            <svg class="w-8 h-8 transform -rotate-90" viewBox="0 0 36 36">
+                                <path d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831" fill="none" stroke="#EAECEF" stroke-width="3"></path>
+                                <path d="m18,2.0845 a 15.9155,15.9155 0 0,1 0,31.831 a 15.9155,15.9155 0 0,1 0,-31.831" fill="none" stroke="#16A34A" stroke-width="3" stroke-dasharray="87.5, 100"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="font-medium text-sm mb-1">Home</h3>
+                    <p class="text-xs text-secondary-text">7 of 8 done</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shopping Section -->
+        <section id="shopping-section" class="px-4 py-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">Shopping</h2>
+                <button class="text-accent-blue text-sm font-medium">View All</button>
+            </div>
+            
+            <div id="shopping-lists" class="space-y-3">
+                <div class="bg-paper rounded-card shadow-card p-4 border border-mist-border">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-destructive rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-cart-shopping text-paper text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium">Today</h3>
+                                <p class="text-sm text-secondary-text">6 items • Due 6:00 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-secondary-text">3 left</span>
+                            <i class="fa-solid fa-chevron-right text-secondary-text text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs text-secondary-text line-through">Milk</span>
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs text-secondary-text line-through">Bread</span>
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs">Apples</span>
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs">+3 more</span>
+                    </div>
+                </div>
+
+                <div class="bg-paper rounded-card shadow-card p-4 border border-mist-border">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-accent-blue rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-calendar text-paper text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium">This Weekend</h3>
+                                <p class="text-sm text-secondary-text">4 items • Sat-Sun</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-secondary-text">4 left</span>
+                            <i class="fa-solid fa-chevron-right text-secondary-text text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs">Wine</span>
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs">Cheese</span>
+                        <span class="px-2 py-1 bg-mist rounded-full text-xs">+2 more</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section id="templates-section" class="px-4 py-6">
+            <h2 class="text-xl font-semibold mb-4">Templates</h2>
+            
+            <div id="templates-row" class="flex space-x-3 overflow-x-auto pb-2">
+                <div class="flex-shrink-0 w-32">
+                    <div class="bg-paper rounded-card shadow-card p-3 border border-mist-border">
+                        <div class="w-8 h-8 bg-success rounded-full flex items-center justify-center mb-3 mx-auto">
+                            <i class="fa-solid fa-apple-whole text-paper text-sm"></i>
+                        </div>
+                        <h3 class="font-medium text-sm text-center mb-1">Grocery Staples</h3>
+                        <p class="text-xs text-secondary-text text-center">12 items</p>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 w-32">
+                    <div class="bg-paper rounded-card shadow-card p-3 border border-mist-border">
+                        <div class="w-8 h-8 bg-accent-blue rounded-full flex items-center justify-center mb-3 mx-auto">
+                            <i class="fa-solid fa-suitcase text-paper text-sm"></i>
+                        </div>
+                        <h3 class="font-medium text-sm text-center mb-1">Packing</h3>
+                        <p class="text-xs text-secondary-text text-center">8 items</p>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 w-32">
+                    <div class="bg-paper rounded-card shadow-card p-3 border border-mist-border">
+                        <div class="w-8 h-8 bg-warning rounded-full flex items-center justify-center mb-3 mx-auto">
+                            <i class="fa-solid fa-spray-can text-paper text-sm"></i>
+                        </div>
+                        <h3 class="font-medium text-sm text-center mb-1">Cleaning</h3>
+                        <p class="text-xs text-secondary-text text-center">6 items</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State Guidance -->
+        <section id="empty-state-guidance" class="px-4 py-6">
+            <div class="bg-mist rounded-card p-4 text-center">
+                <div class="w-12 h-12 bg-accent-blue rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-lightbulb text-paper text-lg"></i>
+                </div>
+                <h3 class="font-medium mb-2">Quick tip</h3>
+                <p class="text-sm text-secondary-text">Say "Buy milk tomorrow" to auto-create a shopping list</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Action Button -->
+    <div id="fab-container" class="fixed bottom-20 right-4 z-30">
+        <button id="fab-button" class="w-14 h-14 bg-accent-blue rounded-full shadow-lg flex items-center justify-center">
+            <i class="fa-solid fa-plus text-paper text-xl"></i>
+        </button>
+        
+        <!-- FAB Menu -->
+        <div id="fab-menu" class="absolute bottom-16 right-0 bg-paper rounded-card shadow-card border border-mist-border py-2 min-w-48 hidden">
+            <button class="w-full px-4 py-3 text-left flex items-center space-x-3 hover:bg-mist">
+                <i class="fa-solid fa-list-check text-accent-blue text-sm"></i>
+                <span class="text-sm">New task list</span>
+            </button>
+            <button class="w-full px-4 py-3 text-left flex items-center space-x-3 hover:bg-mist">
+                <i class="fa-solid fa-cart-shopping text-accent-blue text-sm"></i>
+                <span class="text-sm">New shopping list</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Dot Orb -->
+    <div id="dot-orb" class="fixed bottom-24 right-4 w-11 h-11 bg-ink rounded-full shadow-lg flex items-center justify-center z-40 cursor-pointer">
+        <div class="w-3 h-3 bg-accent-blue rounded-full"></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="bottom-tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-border z-30">
+        <div class="flex items-center justify-around py-2">
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-house text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Home</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-calendar text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Calendar</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-note-sticky text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Notes</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-list text-accent-blue text-lg mb-1"></i>
+                <span class="text-xs text-accent-blue font-medium">Lists</span>
+            </button>
+            <button class="flex flex-col items-center py-2 px-3">
+                <i class="fa-solid fa-repeat text-secondary-text text-lg mb-1"></i>
+                <span class="text-xs text-secondary-text">Routines</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // FAB Menu Toggle
+        const fabButton = document.getElementById('fab-button');
+        const fabMenu = document.getElementById('fab-menu');
+        let fabMenuOpen = false;
+
+        fabButton.addEventListener('click', () => {
+            fabMenuOpen = !fabMenuOpen;
+            if (fabMenuOpen) {
+                fabMenu.classList.remove('hidden');
+                fabButton.innerHTML = '<i class="fa-solid fa-xmark text-paper text-xl"></i>';
+            } else {
+                fabMenu.classList.add('hidden');
+                fabButton.innerHTML = '<i class="fa-solid fa-plus text-paper text-xl"></i>';
+            }
+        });
+
+        // Close FAB menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#fab-container') && fabMenuOpen) {
+                fabMenu.classList.add('hidden');
+                fabButton.innerHTML = '<i class="fa-solid fa-plus text-paper text-xl"></i>';
+                fabMenuOpen = false;
+            }
+        });
+
+        // Dot Orb interaction
+        const dotOrb = document.getElementById('dot-orb');
+        dotOrb.addEventListener('click', () => {
+            // Add glow effect
+            dotOrb.classList.add('shadow-2xl');
+            dotOrb.style.boxShadow = '0 0 20px rgba(85, 104, 255, 0.4)';
+            
+            setTimeout(() => {
+                dotOrb.classList.remove('shadow-2xl');
+                dotOrb.style.boxShadow = '';
+            }, 200);
+        });
+    </script>
+
+
+</body></html>

@@ -1,0 +1,260 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper-white": "#FFFFFF",
+        "mist-grey": "#F4F6F8",
+        "mist-divider": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent-blue": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "inter": [
+          "Inter",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      },
+      "boxShadow": {
+        "subtle": "0 4px 16px rgba(0, 0, 0, 0.08)"
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper-white font-sans">
+    <div id="auth-screen" class="min-h-screen bg-paper-white px-6 py-8">
+        <!-- Header -->
+        <div id="auth-header" class="text-center mb-12 mt-16">
+            <h1 class="text-3xl font-semibold text-ink mb-2">Welcome to Dot</h1>
+            <p class="text-secondary-text text-base">Your corner buddy for getting things done</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div id="auth-tabs" class="flex bg-mist-grey rounded-xl p-1 mb-8">
+            <button id="signin-tab" class="flex-1 py-3 px-4 rounded-lg bg-paper-white text-ink font-medium text-base shadow-sm transition-all duration-200">
+                Sign in
+            </button>
+            <button id="signup-tab" class="flex-1 py-3 px-4 rounded-lg text-secondary-text font-medium text-base transition-all duration-200">
+                Create account
+            </button>
+        </div>
+
+        <!-- Auth Form -->
+        <div id="auth-form" class="space-y-6 mb-8">
+            <!-- Email Input -->
+            <div id="email-field" class="space-y-2">
+                <label for="email" class="block text-sm font-medium text-ink">Email</label>
+                <input type="email" id="email" placeholder="Enter your email" class="w-full px-4 py-4 bg-paper-white border border-mist-divider rounded-xl text-base text-ink placeholder-secondary-text focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all duration-200">
+            </div>
+
+            <!-- Password Input -->
+            <div id="password-field" class="space-y-2">
+                <label for="password" class="block text-sm font-medium text-ink">Password</label>
+                <div class="relative">
+                    <input type="password" id="password" placeholder="Enter your password" class="w-full px-4 py-4 pr-12 bg-paper-white border border-mist-divider rounded-xl text-base text-ink placeholder-secondary-text focus:outline-none focus:ring-2 focus:ring-accent-blue focus:border-transparent transition-all duration-200">
+                    <button id="toggle-password" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-secondary-text hover:text-ink transition-colors duration-200">
+                        <i class="fa-regular fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Sign In -->
+        <div id="social-auth" class="mb-8">
+            <div class="flex items-center mb-6">
+                <div class="flex-1 h-px bg-mist-divider"></div>
+                <span class="px-4 text-sm text-secondary-text">or continue with</span>
+                <div class="flex-1 h-px bg-mist-divider"></div>
+            </div>
+            
+            <div class="flex space-x-4">
+                <button id="apple-signin" class="flex-1 flex items-center justify-center py-4 px-4 bg-paper-white border border-mist-divider rounded-xl hover:bg-mist-grey transition-colors duration-200">
+                    <i class="fa-brands fa-apple text-xl text-ink"></i>
+                </button>
+                <button id="google-signin" class="flex-1 flex items-center justify-center py-4 px-4 bg-paper-white border border-mist-divider rounded-xl hover:bg-mist-grey transition-colors duration-200">
+                    <i class="fa-brands fa-google text-xl text-ink"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Primary Action -->
+        <div id="primary-action" class="mb-6">
+            <button id="continue-btn" class="w-full py-4 px-6 bg-accent-blue text-paper-white font-medium text-base rounded-xl shadow-subtle hover:bg-blue-600 active:scale-98 transition-all duration-200">
+                Continue
+            </button>
+        </div>
+
+        <!-- Guest Mode -->
+        <div id="guest-mode" class="text-center mb-8">
+            <button id="guest-link" class="text-accent-blue font-medium text-base hover:underline transition-all duration-200">
+                Continue as guest
+            </button>
+            <p class="text-xs text-secondary-text mt-2">Local-only mode, sync in Settings later</p>
+        </div>
+
+        <!-- Legal -->
+        <div id="legal-copy" class="text-center">
+            <p class="text-xs text-secondary-text leading-relaxed">
+                By continuing, you agree to our 
+                <span class="text-accent-blue hover:underline cursor-pointer">Terms of Service</span> 
+                and 
+                <span class="text-accent-blue hover:underline cursor-pointer">Privacy Policy</span>
+            </p>
+        </div>
+
+        <!-- Success Banner (Hidden by default) -->
+        <div id="success-banner" class="fixed top-0 left-0 right-0 bg-success text-paper-white px-6 py-4 transform -translate-y-full transition-transform duration-300 z-50 hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span class="font-medium">Welcome to Dot!</span>
+                </div>
+                <button id="close-banner" class="text-paper-white hover:text-green-100">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Guest Mode Banner (Hidden by default) -->
+        <div id="guest-banner" class="fixed top-0 left-0 right-0 bg-mist-grey border-b border-mist-divider px-6 py-3 transform -translate-y-full transition-transform duration-300 z-50 hidden">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-info-circle text-secondary-text"></i>
+                    <span class="text-sm text-secondary-text">Using local mode. Sync in Settings.</span>
+                </div>
+                <button id="close-guest-banner" class="text-secondary-text hover:text-ink">
+                    <i class="fa-solid fa-times text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        const signinTab = document.getElementById('signin-tab');
+        const signupTab = document.getElementById('signup-tab');
+        const continueBtn = document.getElementById('continue-btn');
+
+        signinTab.addEventListener('click', () => {
+            signinTab.classList.add('bg-paper-white', 'text-ink', 'shadow-sm');
+            signinTab.classList.remove('text-secondary-text');
+            signupTab.classList.remove('bg-paper-white', 'text-ink', 'shadow-sm');
+            signupTab.classList.add('text-secondary-text');
+            continueBtn.textContent = 'Sign in';
+        });
+
+        signupTab.addEventListener('click', () => {
+            signupTab.classList.add('bg-paper-white', 'text-ink', 'shadow-sm');
+            signupTab.classList.remove('text-secondary-text');
+            signinTab.classList.remove('bg-paper-white', 'text-ink', 'shadow-sm');
+            signinTab.classList.add('text-secondary-text');
+            continueBtn.textContent = 'Create account';
+        });
+
+        // Password toggle
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            const icon = togglePassword.querySelector('i');
+            if (type === 'text') {
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        // Success state
+        continueBtn.addEventListener('click', () => {
+            const successBanner = document.getElementById('success-banner');
+            successBanner.classList.remove('hidden');
+            successBanner.classList.add('translate-y-0');
+            successBanner.classList.remove('-translate-y-full');
+            
+            setTimeout(() => {
+                // Simulate navigation to home
+                console.log('Navigating to home...');
+            }, 1500);
+        });
+
+        // Guest mode
+        const guestLink = document.getElementById('guest-link');
+        guestLink.addEventListener('click', () => {
+            const guestBanner = document.getElementById('guest-banner');
+            guestBanner.classList.remove('hidden');
+            guestBanner.classList.add('translate-y-0');
+            guestBanner.classList.remove('-translate-y-full');
+            
+            setTimeout(() => {
+                // Simulate navigation to home with guest banner
+                console.log('Navigating to home in guest mode...');
+            }, 1500);
+        });
+
+        // Banner close buttons
+        document.getElementById('close-banner')?.addEventListener('click', () => {
+            const successBanner = document.getElementById('success-banner');
+            successBanner.classList.add('-translate-y-full');
+            successBanner.classList.remove('translate-y-0');
+        });
+
+        document.getElementById('close-guest-banner')?.addEventListener('click', () => {
+            const guestBanner = document.getElementById('guest-banner');
+            guestBanner.classList.add('-translate-y-full');
+            guestBanner.classList.remove('translate-y-0');
+        });
+
+        // Social auth buttons
+        document.getElementById('apple-signin').addEventListener('click', () => {
+            console.log('Apple sign in clicked');
+        });
+
+        document.getElementById('google-signin').addEventListener('click', () => {
+            console.log('Google sign in clicked');
+        });
+    </script>
+
+</body></html>

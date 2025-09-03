@@ -1,0 +1,372 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>
+        ::-webkit-scrollbar { display: none; }
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { background: #5568FF; color: white; }
+        .tab-inactive { background: #F4F6F8; color: #475569; }
+    </style>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-dark": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      },
+      "fontFamily": {
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper">
+    <!-- Header -->
+    <header id="header" class="bg-paper border-b border-mist-dark px-4 py-3">
+        <div class="flex items-center justify-between">
+            <button onclick="goBack()" class="p-2 -ml-2">
+                <i class="fa-solid fa-chevron-left text-ink text-lg"></i>
+            </button>
+            <h1 class="text-xl font-semibold text-ink">Daily Brief</h1>
+            <div class="w-8"></div>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div id="tab-nav" class="flex bg-mist rounded-lg p-1 mt-4">
+            <button onclick="switchTab('morning')" id="morning-tab" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all tab-active">
+                Morning
+            </button>
+            <button onclick="switchTab('evening')" id="evening-tab" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all tab-inactive">
+                Evening
+            </button>
+        </div>
+    </header>
+
+    <!-- Morning Tab Content -->
+    <div id="morning-content" class="px-4 pb-24">
+        <!-- Weather & Time to Leave -->
+        <section id="weather-section" class="mt-6">
+            <div class="bg-paper rounded-xl shadow-sm border border-mist-dark p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-sun text-warning text-xl"></i>
+                        <div>
+                            <p class="text-ink font-medium">22°C, Sunny</p>
+                            <p class="text-secondary text-sm">Good morning! ☀️</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-ink font-medium">8:24 AM</p>
+                        <p class="text-secondary text-sm">Tuesday</p>
+                    </div>
+                </div>
+                <div class="bg-mist rounded-lg p-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-ink font-medium">Team Meeting</p>
+                            <p class="text-secondary text-sm">9:30 AM • Conference Room B</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-accent font-medium">Leave in 12m</p>
+                            <p class="text-secondary text-xs">3 min walk</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Today's Blocks Timeline -->
+        <section id="timeline-section" class="mt-6">
+            <h2 class="text-xl font-semibold text-ink mb-4">Today's blocks</h2>
+            <div class="space-y-3">
+                <div class="flex">
+                    <div class="w-16 flex-shrink-0">
+                        <p class="text-secondary text-sm">9:30</p>
+                    </div>
+                    <div class="flex-1 bg-accent/10 border-l-4 border-accent rounded-r-lg p-3">
+                        <p class="text-ink font-medium">Team Meeting</p>
+                        <p class="text-secondary text-sm">Conference Room B • 1h</p>
+                    </div>
+                </div>
+                
+                <div class="flex">
+                    <div class="w-16 flex-shrink-0">
+                        <p class="text-secondary text-sm">11:00</p>
+                    </div>
+                    <div class="flex-1 bg-mist border-l-4 border-mist-dark rounded-r-lg p-3">
+                        <p class="text-secondary font-medium">Focus Time</p>
+                        <p class="text-secondary text-sm">Project work • 2h</p>
+                    </div>
+                </div>
+                
+                <div class="flex">
+                    <div class="w-16 flex-shrink-0">
+                        <p class="text-secondary text-sm">14:00</p>
+                    </div>
+                    <div class="flex-1 bg-success/10 border-l-4 border-success rounded-r-lg p-3">
+                        <p class="text-ink font-medium">Client Call</p>
+                        <p class="text-secondary text-sm">Video call • 30m</p>
+                    </div>
+                </div>
+                
+                <div class="flex">
+                    <div class="w-16 flex-shrink-0">
+                        <p class="text-secondary text-sm">16:30</p>
+                    </div>
+                    <div class="flex-1 bg-mist border-l-4 border-mist-dark rounded-r-lg p-3">
+                        <p class="text-secondary font-medium">Free</p>
+                        <p class="text-secondary text-sm">Available</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks Today -->
+        <section id="tasks-section" class="mt-6">
+            <h2 class="text-xl font-semibold text-ink mb-4">Tasks Today</h2>
+            <div class="bg-paper rounded-xl shadow-sm border border-mist-dark p-4 space-y-3">
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-accent rounded border-2 border-mist-dark">
+                    <p class="text-ink">Review project proposal</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" checked="" class="w-5 h-5 text-accent rounded border-2 border-accent bg-accent">
+                    <p class="text-secondary line-through">Send quarterly report</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-accent rounded border-2 border-mist-dark">
+                    <p class="text-ink">Call insurance company</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <input type="checkbox" class="w-5 h-5 text-accent rounded border-2 border-mist-dark">
+                    <p class="text-ink">Book dentist appointment</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Capture -->
+        <section id="quick-capture-section" class="mt-6">
+            <h2 class="text-xl font-semibold text-ink mb-4">Quick capture</h2>
+            <div class="flex space-x-3">
+                <button class="flex-1 bg-accent/10 border border-accent/20 rounded-xl p-4 flex flex-col items-center space-y-2">
+                    <i class="fa-solid fa-calendar-plus text-accent text-lg"></i>
+                    <span class="text-accent text-sm font-medium">Event</span>
+                </button>
+                <button class="flex-1 bg-success/10 border border-success/20 rounded-xl p-4 flex flex-col items-center space-y-2">
+                    <i class="fa-solid fa-plus text-success text-lg"></i>
+                    <span class="text-success text-sm font-medium">Task</span>
+                </button>
+                <button class="flex-1 bg-warning/10 border border-warning/20 rounded-xl p-4 flex flex-col items-center space-y-2">
+                    <i class="fa-solid fa-note-sticky text-warning text-lg"></i>
+                    <span class="text-warning text-sm font-medium">Note</span>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Evening Tab Content -->
+    <div id="evening-content" class="px-4 pb-24 hidden">
+        <!-- What You Accomplished -->
+        <section id="accomplished-section" class="mt-6">
+            <h2 class="text-xl font-semibold text-ink mb-4">What you accomplished</h2>
+            <div class="bg-paper rounded-xl shadow-sm border border-mist-dark p-4">
+                <div class="mb-4">
+                    <h3 class="text-ink font-medium mb-2">Completed tasks</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-success"></i>
+                            <p class="text-secondary">Send quarterly report</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-success"></i>
+                            <p class="text-secondary">Review project proposal</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-success"></i>
+                            <p class="text-secondary">Team meeting attendance</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-ink font-medium mb-2">Events attended</h3>
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-calendar-check text-accent"></i>
+                            <p class="text-secondary">Team Meeting (1h)</p>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-calendar-check text-accent"></i>
+                            <p class="text-secondary">Client Call (30m)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reschedule Suggestions -->
+        <section id="reschedule-section" class="mt-6">
+            <h2 class="text-xl font-semibold text-ink mb-4">Reschedule suggestions</h2>
+            <div class="space-y-3">
+                <div class="bg-paper rounded-xl shadow-sm border border-mist-dark p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-ink font-medium">Call insurance company</p>
+                        <i class="fa-solid fa-clock text-secondary"></i>
+                    </div>
+                    <p class="text-secondary text-sm mb-3">Still pending from today</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">Tomorrow 10 AM</button>
+                        <button class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">Thursday 2 PM</button>
+                        <button class="px-3 py-1 bg-mist text-secondary rounded-full text-sm">Skip</button>
+                    </div>
+                </div>
+                
+                <div class="bg-paper rounded-xl shadow-sm border border-mist-dark p-4">
+                    <div class="flex items-center justify-between mb-2">
+                        <p class="text-ink font-medium">Book dentist appointment</p>
+                        <i class="fa-solid fa-clock text-secondary"></i>
+                    </div>
+                    <p class="text-secondary text-sm mb-3">Overdue by 2 days</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">Tomorrow 9 AM</button>
+                        <button class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">Friday 11 AM</button>
+                        <button class="px-3 py-1 bg-mist text-secondary rounded-full text-sm">Next week</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plan Tomorrow -->
+        <section id="plan-tomorrow-section" class="mt-6">
+            <h2 class="text-xl font-semibold text-ink mb-4">Plan tomorrow</h2>
+            <div class="bg-paper rounded-xl shadow-sm border border-mist-dark p-4">
+                <div class="text-center mb-4">
+                    <i class="fa-solid fa-magic-wand-sparkles text-accent text-2xl mb-2"></i>
+                    <p class="text-ink font-medium">Quick planning wizard</p>
+                    <p class="text-secondary text-sm">Let's set up tomorrow in 3 steps</p>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-mist rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-accent rounded-full flex items-center justify-center text-white text-xs font-medium">1</div>
+                            <span class="text-ink">Set focus blocks</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-secondary"></i>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-mist/50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-mist-dark rounded-full flex items-center justify-center text-secondary text-xs font-medium">2</div>
+                            <span class="text-secondary">Review priorities</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-secondary"></i>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-mist/50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-6 h-6 bg-mist-dark rounded-full flex items-center justify-center text-secondary text-xs font-medium">3</div>
+                            <span class="text-secondary">Set morning routine</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-secondary"></i>
+                    </div>
+                </div>
+                
+                <button class="w-full bg-accent text-white rounded-xl py-3 mt-4 font-medium">
+                    Start Planning
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dot Orb -->
+    <div id="dot-orb" class="fixed bottom-20 right-4 w-11 h-11 bg-accent rounded-full shadow-lg flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+        <div class="w-3 h-3 bg-white rounded-full"></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-dark px-4 py-2">
+        <div class="flex justify-around items-center">
+            <button class="flex flex-col items-center space-y-1 py-2">
+                <i class="fa-solid fa-house text-secondary text-lg"></i>
+                <span class="text-xs text-secondary">Home</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 py-2">
+                <i class="fa-solid fa-calendar text-secondary text-lg"></i>
+                <span class="text-xs text-secondary">Calendar</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 py-2">
+                <i class="fa-solid fa-note-sticky text-secondary text-lg"></i>
+                <span class="text-xs text-secondary">Notes</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 py-2">
+                <i class="fa-solid fa-list-check text-secondary text-lg"></i>
+                <span class="text-xs text-secondary">Lists</span>
+            </button>
+            <button class="flex flex-col items-center space-y-1 py-2">
+                <i class="fa-solid fa-user-circle text-secondary text-lg"></i>
+                <span class="text-xs text-secondary">Profile</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        function switchTab(tab) {
+            const morningTab = document.getElementById('morning-tab');
+            const eveningTab = document.getElementById('evening-tab');
+            const morningContent = document.getElementById('morning-content');
+            const eveningContent = document.getElementById('evening-content');
+            
+            if (tab === 'morning') {
+                morningTab.className = 'flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all tab-active';
+                eveningTab.className = 'flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all tab-inactive';
+                morningContent.classList.remove('hidden');
+                eveningContent.classList.add('hidden');
+            } else {
+                eveningTab.className = 'flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all tab-active';
+                morningTab.className = 'flex-1 py-2 px-4 rounded-md text-sm font-medium transition-all tab-inactive';
+                eveningContent.classList.remove('hidden');
+                morningContent.classList.add('hidden');
+            }
+        }
+        
+        function goBack() {
+            window.history.back();
+        }
+    </script>
+
+</body></html>

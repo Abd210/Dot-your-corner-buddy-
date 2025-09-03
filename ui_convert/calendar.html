@@ -1,0 +1,645 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "fontFamily": {
+        "inter": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      },
+      "colors": {
+        "paper": "#FFFFFF",
+        "mist": "#F4F6F8",
+        "mist-border": "#EAECEF",
+        "ink": "#0F172A",
+        "secondary-text": "#475569",
+        "accent": "#5568FF",
+        "success": "#16A34A",
+        "warning": "#F59E0B",
+        "destructive": "#EF4444"
+      }
+    }
+  }
+};</script>
+    <script>window.FontAwesomeConfig = {autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-paper font-sans">
+    <!-- Header -->
+    <header id="header" class="bg-paper border-b border-mist-border px-4 py-3 sticky top-0 z-50">
+        <div class="flex items-center justify-between">
+            <h1 class="text-2xl font-semibold text-ink">Calendar</h1>
+            <div class="flex items-center gap-3">
+                <!-- Toggle Week/Month -->
+                <div class="bg-mist rounded-lg p-1 flex">
+                    <button id="weekToggle" class="px-4 py-2 rounded-md text-sm font-medium bg-accent text-white transition-all duration-200">
+                        Week
+                    </button>
+                    <button id="monthToggle" class="px-4 py-2 rounded-md text-sm font-medium text-secondary-text hover:text-ink transition-all duration-200">
+                        Month
+                    </button>
+                </div>
+                <!-- Today Button -->
+                <button class="px-3 py-2 bg-mist rounded-lg text-sm font-medium text-ink">
+                    Today
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pb-32">
+        <!-- Week View -->
+        <section id="week-view" class="bg-paper">
+            <!-- Week Navigation -->
+            <div id="week-nav" class="flex items-center justify-between px-4 py-3 border-b border-mist-border">
+                <button class="p-2 rounded-lg hover:bg-mist">
+                    <i class="fa-solid fa-chevron-left text-secondary-text"></i>
+                </button>
+                <span class="text-lg font-semibold text-ink">Dec 9-15, 2024</span>
+                <button class="p-2 rounded-lg hover:bg-mist">
+                    <i class="fa-solid fa-chevron-right text-secondary-text"></i>
+                </button>
+            </div>
+
+            <!-- Day Headers -->
+            <div id="day-headers" class="grid grid-cols-7 border-b border-mist-border bg-mist">
+                <div class="text-center py-3">
+                    <div class="text-xs font-medium text-secondary-text uppercase tracking-wide">Mon</div>
+                    <div class="text-sm font-semibold text-ink mt-1">9</div>
+                </div>
+                <div class="text-center py-3">
+                    <div class="text-xs font-medium text-secondary-text uppercase tracking-wide">Tue</div>
+                    <div class="text-sm font-semibold text-ink mt-1">10</div>
+                </div>
+                <div class="text-center py-3">
+                    <div class="text-xs font-medium text-secondary-text uppercase tracking-wide">Wed</div>
+                    <div class="text-sm font-semibold text-ink mt-1">11</div>
+                </div>
+                <div class="text-center py-3 bg-accent/10">
+                    <div class="text-xs font-medium text-accent uppercase tracking-wide">Thu</div>
+                    <div class="text-sm font-semibold text-accent mt-1">12</div>
+                </div>
+                <div class="text-center py-3">
+                    <div class="text-xs font-medium text-secondary-text uppercase tracking-wide">Fri</div>
+                    <div class="text-sm font-semibold text-ink mt-1">13</div>
+                </div>
+                <div class="text-center py-3">
+                    <div class="text-xs font-medium text-secondary-text uppercase tracking-wide">Sat</div>
+                    <div class="text-sm font-semibold text-ink mt-1">14</div>
+                </div>
+                <div class="text-center py-3">
+                    <div class="text-xs font-medium text-secondary-text uppercase tracking-wide">Sun</div>
+                    <div class="text-sm font-semibold text-ink mt-1">15</div>
+                </div>
+            </div>
+
+            <!-- All-day Events Row -->
+            <div id="all-day-events" class="border-b border-mist-border bg-mist/50">
+                <div class="grid grid-cols-7 min-h-[60px] py-2 px-1">
+                    <div class="px-1"></div>
+                    <div class="px-1"></div>
+                    <div class="px-1"></div>
+                    <div class="px-1"></div>
+                    <div class="px-1">
+                        <div class="bg-warning/20 border-l-4 border-warning rounded-r-lg px-2 py-1">
+                            <div class="text-xs font-medium text-warning">Away/Busy</div>
+                        </div>
+                    </div>
+                    <div class="px-1">
+                        <div class="bg-warning/20 border-l-4 border-warning rounded-r-lg px-2 py-1">
+                            <div class="text-xs font-medium text-warning">Away/Busy</div>
+                        </div>
+                    </div>
+                    <div class="px-1">
+                        <div class="bg-warning/20 border-l-4 border-warning rounded-r-lg px-2 py-1">
+                            <div class="text-xs font-medium text-warning">Away/Busy</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div id="timeline" class="relative">
+                <!-- Current Time Line -->
+                <div class="absolute left-0 right-0 z-10" style="top: 320px;">
+                    <div class="flex items-center">
+                        <div class="w-12 text-right pr-2">
+                            <span class="text-xs bg-accent text-white px-2 py-1 rounded-full">2:30</span>
+                        </div>
+                        <div class="flex-1 h-0.5 bg-accent"></div>
+                        <div class="w-2 h-2 bg-accent rounded-full ml-2"></div>
+                    </div>
+                </div>
+
+                <!-- Time Slots -->
+                <div class="flex">
+                    <!-- Time Labels -->
+                    <div class="w-12 flex-shrink-0">
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">9 AM</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">10</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">11</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">12 PM</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">1</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">2</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">3</span>
+                        </div>
+                        <div class="h-16 flex items-start justify-end pr-2 pt-1">
+                            <span class="text-xs text-secondary-text">4</span>
+                        </div>
+                    </div>
+
+                    <!-- Days Grid -->
+                    <div class="flex-1 grid grid-cols-7 relative">
+                        <!-- Monday -->
+                        <div class="border-r border-mist-border relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50 relative">
+                                <div class="absolute top-2 left-1 right-1 bg-accent/10 border-l-4 border-accent rounded-r-lg p-2">
+                                    <div class="text-xs font-medium text-accent">Team Meeting</div>
+                                    <div class="text-xs text-secondary-text">10:00-11:00</div>
+                                </div>
+                            </div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+
+                        <!-- Tuesday -->
+                        <div class="border-r border-mist-border relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50 relative">
+                                <div class="absolute top-2 left-1 right-1 bg-success/10 border-l-4 border-success rounded-r-lg p-2">
+                                    <div class="text-xs font-medium text-success">Lunch</div>
+                                    <div class="text-xs text-secondary-text">12:30-13:30</div>
+                                </div>
+                            </div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+
+                        <!-- Wednesday -->
+                        <div class="border-r border-mist-border relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50 relative">
+                                <div class="absolute top-2 left-1 right-1 bg-warning/10 border-l-4 border-warning rounded-r-lg p-2">
+                                    <div class="text-xs font-medium text-warning">Doctor</div>
+                                    <div class="text-xs text-secondary-text">2:00-3:00</div>
+                                </div>
+                            </div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+
+                        <!-- Thursday (Today) -->
+                        <div class="border-r border-mist-border bg-accent/5 relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+
+                        <!-- Friday -->
+                        <div class="border-r border-mist-border relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+
+                        <!-- Saturday -->
+                        <div class="border-r border-mist-border relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+
+                        <!-- Sunday -->
+                        <div class="relative">
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                            <div class="h-16 border-b border-mist-border/50"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Month View (Hidden by default) -->
+        <section id="month-view" class="bg-paper hidden">
+            <!-- Month Navigation -->
+            <div id="month-nav" class="flex items-center justify-between px-4 py-3 border-b border-mist-border">
+                <button class="p-2 rounded-lg hover:bg-mist">
+                    <i class="fa-solid fa-chevron-left text-secondary-text"></i>
+                </button>
+                <span class="text-lg font-semibold text-ink">December 2024</span>
+                <button class="p-2 rounded-lg hover:bg-mist">
+                    <i class="fa-solid fa-chevron-right text-secondary-text"></i>
+                </button>
+            </div>
+
+            <!-- Month Grid -->
+            <div id="month-grid" class="grid grid-cols-7">
+                <!-- Day Headers -->
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Mon</span>
+                </div>
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Tue</span>
+                </div>
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Wed</span>
+                </div>
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Thu</span>
+                </div>
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Fri</span>
+                </div>
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Sat</span>
+                </div>
+                <div class="bg-mist text-center py-3 border-b border-mist-border">
+                    <span class="text-xs font-medium text-secondary-text uppercase tracking-wide">Sun</span>
+                </div>
+
+                <!-- Calendar Days -->
+                <div class="h-20 border-b border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">25</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">26</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">27</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">28</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">29</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">30</span>
+                </div>
+                <div class="h-20 border-b border-mist-border p-2">
+                    <span class="text-sm text-ink">1</span>
+                </div>
+
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">2</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">3</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">4</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">5</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">6</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">7</span>
+                </div>
+                <div class="h-20 border-b border-mist-border p-2">
+                    <span class="text-sm text-ink">8</span>
+                </div>
+
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <div class="text-sm text-ink mb-1">9</div>
+                    <div class="w-2 h-2 bg-accent rounded-full"></div>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <div class="text-sm text-ink mb-1">10</div>
+                    <div class="w-2 h-2 bg-success rounded-full"></div>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <div class="text-sm text-ink mb-1">11</div>
+                    <div class="w-2 h-2 bg-warning rounded-full"></div>
+                </div>
+                <div id="selected-day" class="h-20 border-b border-r border-mist-border p-2 bg-accent/10 border-2 border-accent">
+                    <div class="text-sm text-accent font-semibold mb-1">12</div>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <div class="text-sm text-ink mb-1">13</div>
+                    <div class="w-2 h-2 bg-warning rounded-full"></div>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <div class="text-sm text-ink mb-1">14</div>
+                    <div class="w-2 h-2 bg-warning rounded-full"></div>
+                </div>
+                <div class="h-20 border-b border-mist-border p-2">
+                    <div class="text-sm text-ink mb-1">15</div>
+                    <div class="w-2 h-2 bg-warning rounded-full"></div>
+                </div>
+
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">16</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">17</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">18</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">19</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">20</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">21</span>
+                </div>
+                <div class="h-20 border-b border-mist-border p-2">
+                    <span class="text-sm text-ink">22</span>
+                </div>
+
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">23</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">24</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">25</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">26</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">27</span>
+                </div>
+                <div class="h-20 border-b border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">28</span>
+                </div>
+                <div class="h-20 border-b border-mist-border p-2">
+                    <span class="text-sm text-ink">29</span>
+                </div>
+
+                <div class="h-20 border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">30</span>
+                </div>
+                <div class="h-20 border-r border-mist-border p-2">
+                    <span class="text-sm text-ink">31</span>
+                </div>
+                <div class="h-20 border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">1</span>
+                </div>
+                <div class="h-20 border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">2</span>
+                </div>
+                <div class="h-20 border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">3</span>
+                </div>
+                <div class="h-20 border-r border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">4</span>
+                </div>
+                <div class="h-20 border-mist-border p-2 text-secondary-text">
+                    <span class="text-sm">5</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Sheet for Selected Day Events (Month View) -->
+        <div id="bottom-sheet" class="fixed bottom-0 left-0 right-0 bg-paper rounded-t-3xl shadow-2xl transform translate-y-full transition-transform duration-300 z-40">
+            <div class="p-4">
+                <div class="w-12 h-1 bg-mist-border rounded-full mx-auto mb-4"></div>
+                <h3 class="text-lg font-semibold text-ink mb-4">Thursday, Dec 12</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 p-3 bg-mist rounded-xl">
+                        <div class="w-1 h-8 bg-accent rounded-full"></div>
+                        <div class="flex-1">
+                            <div class="font-medium text-ink">No events today</div>
+                            <div class="text-sm text-secondary-text">Tap + to add an event</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Suggestions Strip -->
+        <section id="suggestions-strip" class="bg-mist border-t border-mist-border px-4 py-3">
+            <div class="flex items-center gap-2 overflow-x-auto">
+                <div class="flex items-center gap-2 bg-accent/10 text-accent px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap">
+                    <i class="fa-solid fa-lightbulb text-xs"></i>
+                    Add travel buffer
+                </div>
+                <div class="flex items-center gap-2 bg-warning/10 text-warning px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap">
+                    <i class="fa-solid fa-clock text-xs"></i>
+                    Reschedule conflict
+                </div>
+                <div class="flex items-center gap-2 bg-success/10 text-success px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap">
+                    <i class="fa-solid fa-calendar-plus text-xs"></i>
+                    Block focus time
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FAB -->
+    <button id="fab" class="fixed bottom-24 right-4 w-14 h-14 bg-accent text-white rounded-full shadow-lg flex items-center justify-center z-30">
+        <i class="fa-solid fa-plus text-xl"></i>
+    </button>
+
+    <!-- Dot Orb -->
+    <div id="dot-orb" class="fixed bottom-20 right-4 w-11 h-11 bg-accent rounded-full shadow-lg flex items-center justify-center z-50">
+        <div class="w-2 h-2 bg-white rounded-full"></div>
+    </div>
+
+    <!-- Bottom Tab Bar -->
+    <nav id="bottom-tab-bar" class="fixed bottom-0 left-0 right-0 bg-paper border-t border-mist-border px-4 py-2 z-40">
+        <div class="flex items-center justify-around">
+            <span class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                <i class="fa-solid fa-house text-secondary-text"></i>
+                <span class="text-xs text-secondary-text">Home</span>
+            </span>
+            <span class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                <i class="fa-solid fa-calendar text-accent"></i>
+                <span class="text-xs text-accent font-medium">Calendar</span>
+            </span>
+            <span class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                <i class="fa-solid fa-note-sticky text-secondary-text"></i>
+                <span class="text-xs text-secondary-text">Notes</span>
+            </span>
+            <span class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                <i class="fa-solid fa-list-check text-secondary-text"></i>
+                <span class="text-xs text-secondary-text">Lists</span>
+            </span>
+            <span class="flex flex-col items-center gap-1 p-2 cursor-pointer">
+                <i class="fa-solid fa-user text-secondary-text"></i>
+                <span class="text-xs text-secondary-text">Profile</span>
+            </span>
+        </div>
+    </nav>
+
+    <script>
+        // Toggle between Week and Month views
+        const weekToggle = document.getElementById('weekToggle');
+        const monthToggle = document.getElementById('monthToggle');
+        const weekView = document.getElementById('week-view');
+        const monthView = document.getElementById('month-view');
+        const bottomSheet = document.getElementById('bottom-sheet');
+
+        weekToggle.addEventListener('click', () => {
+            weekToggle.classList.add('bg-accent', 'text-white');
+            weekToggle.classList.remove('text-secondary-text');
+            monthToggle.classList.remove('bg-accent', 'text-white');
+            monthToggle.classList.add('text-secondary-text');
+            
+            weekView.classList.remove('hidden');
+            monthView.classList.add('hidden');
+            bottomSheet.classList.add('translate-y-full');
+        });
+
+        monthToggle.addEventListener('click', () => {
+            monthToggle.classList.add('bg-accent', 'text-white');
+            monthToggle.classList.remove('text-secondary-text');
+            weekToggle.classList.remove('bg-accent', 'text-white');
+            weekToggle.classList.add('text-secondary-text');
+            
+            monthView.classList.remove('hidden');
+            weekView.classList.add('hidden');
+        });
+
+        // Show bottom sheet when day is selected in month view
+        const selectedDay = document.getElementById('selected-day');
+        selectedDay.addEventListener('click', () => {
+            if (!monthView.classList.contains('hidden')) {
+                bottomSheet.classList.remove('translate-y-full');
+            }
+        });
+
+        // Hide bottom sheet when clicking outside
+        bottomSheet.addEventListener('click', (e) => {
+            if (e.target === bottomSheet) {
+                bottomSheet.classList.add('translate-y-full');
+            }
+        });
+
+        // Touch swipe functionality for changing weeks/months
+        let startX = 0;
+        let startY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (!startX || !startY) return;
+
+            const endX = e.changedTouches[0].clientX;
+            const endY = e.changedTouches[0].clientY;
+            const diffX = startX - endX;
+            const diffY = startY - endY;
+
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    // Swipe left - next week/month
+                    console.log('Next period');
+                } else {
+                    // Swipe right - previous week/month
+                    console.log('Previous period');
+                }
+            }
+
+            startX = 0;
+            startY = 0;
+        });
+
+        // Dot orb pulse animation
+        const dotOrb = document.getElementById('dot-orb');
+        setInterval(() => {
+            dotOrb.classList.add('scale-110');
+            setTimeout(() => {
+                dotOrb.classList.remove('scale-110');
+            }, 200);
+        }, 3000);
+    </script>
+
+</body></html>
